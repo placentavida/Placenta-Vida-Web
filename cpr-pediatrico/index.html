@@ -348,6 +348,26 @@ a{color:inherit}
 .paid span{display:block;font:400 14px "Nunito Sans",sans-serif}
 #formBtn.locked{opacity:.4;pointer-events:none}
 #ATHMovil_Checkout_Button_payment{min-height:48px}
+
+/* pago claro */
+#buttonATHMBP{display:none!important}
+#ATHMovil_Checkout_Button_payment>div[style]{width:0!important;height:0;overflow:hidden}
+.athbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border:0;border-radius:14px;background:#f58220;color:#fff;font:700 19px Poppins,sans-serif;cursor:pointer;box-shadow:0 10px 24px #f5822055;animation:pulse 2.6s ease-in-out infinite}
+.athbtn:hover{filter:brightness(1.05)}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.qchips button{font:600 15px Poppins,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer}
+.qchips button[aria-pressed=true]{border-color:var(--plum);background:color-mix(in srgb,var(--plum) 10%,var(--bg));color:var(--plum)}
+.qchips button small{display:block;font:700 12px "Nunito Sans",sans-serif;color:#b8860b}
+.phcard{background:#fff!important;color:#2a1624!important}
+.phcard .popx{color:#8f3363}
+.athlogo{display:inline-block;background:#f58220;color:#fff;font:700 16px Poppins,sans-serif;padding:6px 14px;border-radius:999px}
+.phcard h2{color:#2a1624!important;margin-top:12px!important}.phcard h2 b{color:#8f3363!important;display:inline!important;font-size:inherit!important}
+.phcard .popwhen,.phcard .popend{color:#6d5766!important}
+.phlab{display:block;text-align:left;font:600 15px Poppins,sans-serif;color:#2a1624;margin:6px 0 6px}
+.phin{width:100%;font:600 26px Poppins,sans-serif;letter-spacing:.06em;text-align:center;padding:14px;border:3px solid #f58220;border-radius:14px;outline:0;color:#2a1624;background:#fff8f1}
+.phin:focus{box-shadow:0 0 0 5px #f5822033}
+.pherr{color:#c0392b;font-weight:700;margin:8px 0 0}
+.phgo{width:100%;margin-top:14px;min-height:56px;font-size:18px}
 /* includes / steps / pol */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -423,6 +443,19 @@ footer .btn{background:#fff;color:#8f3363}
     <div class="cd" id="cd" aria-label="Tiempo restante"></div>
     <p class="popend">Disponible solo hasta el lunes 30 de noviembre</p>
     <div class="popbtns"><button class="btn gold" id="popGo" type="button">Separar con el especial</button><button class="btn ghost" id="popNo" type="button">Ahora no</button></div>
+  </div>
+</div>
+<div class="pop" id="phonePop" hidden role="dialog" aria-modal="true" aria-labelledby="phT">
+  <div class="popcard phcard">
+    <button class="popx" id="phX" type="button" aria-label="Cerrar">×</button>
+    <div class="athlogo">ATH Móvil</div>
+    <h2 id="phT">Pagar <b id="phAmt">$85</b></h2>
+    <p class="popwhen" id="phWhat"></p>
+    <label class="phlab" for="phIn">Tu número de ATH Móvil</label>
+    <input id="phIn" class="phin" type="tel" inputmode="numeric" autocomplete="tel" placeholder="787 000 0000" maxlength="14">
+    <p class="pherr" id="phErr" hidden>Escribe tu número de 10 dígitos.</p>
+    <button class="btn gold phgo" id="phGo" type="button">Continuar al pago</button>
+    <p class="popend">Te llegará una notificación a tu app de ATH Móvil. Ábrela y confirma el pago.</p>
   </div>
 </div>
 <button class="chip" id="chip" type="button" hidden>Black Friday · 2 x $125</button>
@@ -669,8 +702,8 @@ footer .btn{background:#fff;color:#8f3363}
     <h2>Confirma en <span class="pc">3 pasos</span></h2>
     <p class="sub" id="pickTxt">Primero escoge tu fecha arriba.</p>
     <ol class="steps">
-      <li><h3>Paga ahora</h3><p class="payamt" id="payAmt">$85</p>
-        <div id="athWrap" hidden><div id="ATHMovil_Checkout_Button_payment"></div><p class="small">Se abre tu app de ATH Móvil para confirmar el pago.</p></div>
+      <li><h3>Paga ahora</h3><div class="qchips" id="qchips"></div><p class="payamt" id="payAmt">$85</p>
+        <div id="athWrap" hidden><button class="athbtn" id="athGo" type="button">Pagar <span id="athAmt">$85</span> con ATH Móvil</button><div id="ATHMovil_Checkout_Button_payment"></div><p class="small">Pones tu número y confirmas el pago en tu app de ATH Móvil.</p></div>
         <p id="payManual">En tu app de <b>ATH Móvil</b>, busca <b>Placenta Vida</b> y envía el total.</p>
         <div class="paid" id="paidBox" hidden>✓ ¡Pago recibido!<span id="paidRef"></span></div>
       </li>
@@ -792,7 +825,9 @@ footer .btn{background:#fff;color:#8f3363}
     $('sumTxt').textContent = txt;
     $('sumTot').innerHTML = (tot < reg ? `<s>$${reg}</s>` : "") + "Total: $" + tot;
     $('pickTxt').textContent = "Tu selección: " + txt + " · $" + tot;
-    $('payAmt').textContent = "$" + tot;
+    $('payAmt').textContent = "$" + tot; $('athAmt').textContent = "$" + tot;
+    const promo = isPromo(sel);
+    $('qchips').innerHTML = [[1,"1 persona · $85",""],[2,"2 personas · $" + price(sel,2), promo ? "Especial Black Friday" : ""]].map(([q,l,sm]) => `<button type="button" data-q="${q}" aria-pressed="${qty===q}">${l}${sm ? `<small>${sm}</small>` : ""}</button>`).join('') + `<button type="button" data-q="more" aria-pressed="${qty>2}">${qty>2 ? qty + " personas · $" + tot : "Más personas"}</button>`;
     ATHM_Checkout.total = tot; ATHM_Checkout.subtotal = tot;
     ATHM_Checkout.metadata1 = (sel.id + " " + qty + "p").slice(0, 40); ATHM_Checkout.metadata2 = "CPR Pediatrico";
     ATHM_Checkout.items = [{name: "Curso CPR Pediátrico " + sel.day + " " + sel.mon, description: qty + (qty === 1 ? " persona" : " personas"), quantity: "1", price: String(tot), tax: "0", metadata: ""}];
@@ -801,7 +836,24 @@ footer .btn{background:#fff;color:#8f3363}
   $('dates').addEventListener('click', e => { const b = e.target.closest('.date'); if (!b || b.disabled) return; sel = DATES.find(d => d.id === b.dataset.id); render(); });
   $('qMinus').onclick = () => { qty = Math.max(1, qty - 1); render(); };
   $('qPlus').onclick = () => { qty = Math.min(12, qty + 1); render(); };
+  $('qchips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.q === 'more') { qty = Math.max(3, qty); render(); $('qOut').scrollIntoView({behavior:'smooth', block:'center'}); return; } qty = +b.dataset.q; render(); });
   render();
+
+  // Ventana para el número de ATH Móvil
+  const phonePop = $('phonePop');
+  const openPhone = () => { $('phAmt').textContent = "$" + price(sel, qty); $('phWhat').textContent = `Curso CPR Pediátrico · ${sel.dow} ${sel.day} de ${sel.mon} · ${qty} ${qty === 1 ? "persona" : "personas"}`; $('phErr').hidden = true; phonePop.hidden = false; setTimeout(() => $('phIn').focus(), 50); };
+  const closePhone = () => { phonePop.hidden = true; };
+  $('athGo').onclick = openPhone; $('phX').onclick = closePhone;
+  phonePop.addEventListener('click', e => { if (e.target === phonePop) closePhone(); });
+  $('phIn').addEventListener('input', () => { $('phErr').hidden = true; });
+  $('phIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('phGo').click(); });
+  $('phGo').onclick = () => {
+    const d = $('phIn').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    if (d.length !== 10) { $('phErr').hidden = false; return; }
+    ATHM_Checkout.phoneNumber = Number(d);
+    closePhone();
+    try { window.sendATHMPayment(); } catch (e) { $('payManual').hidden = false; }
+  };
 
   // Pago en línea con ATH Móvil (solo si hay token y la librería cargó)
   const athOn = () => ATHM_TOKEN && window.athReady;
