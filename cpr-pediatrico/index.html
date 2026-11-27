@@ -720,7 +720,7 @@ footer .btn{background:#fff;color:#8f3363}
 
 <script>
   // ATH Móvil Business: pega aquí el "Public Token" (ATH Business > Configuración > Desarrollo/API Keys)
-  const ATHM_TOKEN = "";
+  const ATHM_TOKEN = "55ee10d48cba46ae50d37b7469f38fede1f1b53c";
   const ATHM_Checkout = { env: 'production', publicToken: ATHM_TOKEN, timeout: 600, orderType: '', theme: 'btn', lang: 'es', total: 85, subtotal: 85, tax: 0, metadata1: '', metadata2: '', items: [{name:"Curso CPR Pediátrico", description:"Placenta Vida", quantity:"1", price:"85", tax:"0", metadata:""}], phoneNumber: "" };
   async function authorizationATHM(){ let r = null; try { r = await authorization(); } catch (e) {} window.onATHPaid && window.onATHPaid(r); }
   async function cancelATHM(){ try { await findPaymentATHM(); } catch (e) {} }
@@ -814,9 +814,11 @@ footer .btn{background:#fff;color:#8f3363}
   };
   setTimeout(setMode, 1200); window.addEventListener('load', setMode);
   window.onATHPaid = r => {
-    $('paidBox').hidden = false; $('athWrap').hidden = true;
-    const ref = r && (r.data && (r.data.referenceNumber || r.data.ecommerceId));
-    $('paidRef').textContent = ref ? "Referencia: " + ref : "Guarda el recibo de tu app de ATH Móvil.";
+    const d = (r && r.data) || {};
+    const ok = r && (r.status === "success" || d.ecommerceStatus === "COMPLETED");
+    $('athWrap').hidden = true; $('paidBox').hidden = false;
+    if (ok) { const ref = d.referenceNumber || d.ecommerceId; $('paidRef').textContent = ref ? "Referencia: " + ref : "Guarda el recibo de tu app de ATH Móvil."; }
+    else { $('paidBox').firstChild.textContent = "Estamos verificando tu pago. "; $('paidRef').textContent = "Si ya lo confirmaste en tu app, completa el registro y escríbenos por WhatsApp con la captura."; }
     $('formBtn').classList.remove('locked'); $('formLock').hidden = true;
     $('formBtn').scrollIntoView({behavior: 'smooth', block: 'center'});
   };
