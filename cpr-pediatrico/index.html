@@ -355,6 +355,7 @@ a{color:inherit}
 .steps li::before{content:"Paso " counter(s);font:600 14px Poppins,sans-serif;color:var(--plum)}
 .steps p{margin:0;color:var(--mute);font-size:16px}
 .steps .btn{align-self:flex-start;margin-top:auto}
+.payamt{font:400 52px/1 "Lilita One",sans-serif;color:var(--pink);margin:0!important}
 .num{font:600 19px Poppins,sans-serif;color:var(--plum);white-space:nowrap}
 .pick{font-weight:700;color:var(--ink)}
 .note{margin:20px 0 0;font-weight:600}
@@ -664,7 +665,7 @@ footer .btn{background:#fff;color:#8f3363}
     <p class="sub" id="pickTxt">Primero escoge tu fecha arriba.</p>
     <ol class="steps">
       <li><h3>Completa el formulario</h3><p>Incluye una breve pre-prueba y la aceptación de los Términos y Condiciones. Uno por persona.</p><a class="btn" href="https://forms.gle/6SW3EJE3daD82VpT9" target="_blank" rel="noopener">Abrir formulario</a></li>
-      <li><h3>Paga por ATH Móvil</h3><p>Envía <span class="pick" id="payAmt">el total</span> por <b>ATH Móvil Business</b> a <b>Placenta Vida</b>.</p><button class="btn line" id="copy" type="button">Copiar “Placenta Vida”</button></li>
+      <li><h3>Paga por ATH Móvil</h3><p class="payamt" id="payAmt">$85</p><p>En tu app de <b>ATH Móvil</b>, busca <b>Placenta Vida</b> y envía el total.</p></li>
       <li><h3>Envía la evidencia</h3><p>Manda la captura del pago al <span class="num">787-905-3889</span></p><a class="btn" id="wa" href="https://wa.me/17879053889" target="_blank" rel="noopener">Enviar por WhatsApp</a></li>
     </ol>
     <p class="note">Al recibir el formulario y el comprobante, tu espacio queda confirmado y te enviamos la ubicación del curso.</p>
@@ -903,12 +904,7 @@ footer .btn{background:#fff;color:#8f3363}
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
   io.observe(boom);
 
-  $('copy').addEventListener('click', async () => {
-    const b = $('copy'), t = b.textContent;
-    try { await navigator.clipboard.writeText("Placenta Vida"); b.textContent = "¡Copiado!"; }
-    catch (e) { b.textContent = "Busca: Placenta Vida"; }
-    setTimeout(() => b.textContent = t, 1800);
-  });
+
 }
 </script>
 </body>
