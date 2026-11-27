@@ -343,6 +343,11 @@ a{color:inherit}
 .fmix{margin:0 0 6px;line-height:1.1}
 .fmix .a{font:400 34px 'Lilita One',sans-serif;color:#fff}.fmix .b{font:400 32px Pacifico,cursive;color:#f7a8cf}.fmix .c{font:900 36px Fraunces,serif;color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.ctain .btn{animation:none}}
+.small{font-size:14px!important;color:var(--mute)}
+.paid{background:#e7f6ee;color:#1d6b45;border-radius:12px;padding:12px 14px;font:600 17px Poppins,sans-serif}
+.paid span{display:block;font:400 14px "Nunito Sans",sans-serif}
+#formBtn.locked{opacity:.4;pointer-events:none}
+#ATHMovil_Checkout_Button_payment{min-height:48px}
 /* includes / steps / pol */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -664,11 +669,15 @@ footer .btn{background:#fff;color:#8f3363}
     <h2>Confirma en <span class="pc">3 pasos</span></h2>
     <p class="sub" id="pickTxt">Primero escoge tu fecha arriba.</p>
     <ol class="steps">
-      <li><h3>Completa el formulario</h3><p>Incluye una breve pre-prueba y la aceptación de los Términos y Condiciones. Uno por persona.</p><a class="btn" href="https://forms.gle/6SW3EJE3daD82VpT9" target="_blank" rel="noopener">Abrir formulario</a></li>
-      <li><h3>Paga por ATH Móvil</h3><p class="payamt" id="payAmt">$85</p><p>En tu app de <b>ATH Móvil</b>, busca <b>Placenta Vida</b> y envía el total.</p></li>
-      <li><h3>Envía la evidencia</h3><p>Manda la captura del pago al <span class="num">787-905-3889</span></p><a class="btn" id="wa" href="https://wa.me/17879053889" target="_blank" rel="noopener">Enviar por WhatsApp</a></li>
+      <li><h3>Paga ahora</h3><p class="payamt" id="payAmt">$85</p>
+        <div id="athWrap" hidden><div id="ATHMovil_Checkout_Button_payment"></div><p class="small">Se abre tu app de ATH Móvil para confirmar el pago.</p></div>
+        <p id="payManual">En tu app de <b>ATH Móvil</b>, busca <b>Placenta Vida</b> y envía el total.</p>
+        <div class="paid" id="paidBox" hidden>✓ ¡Pago recibido!<span id="paidRef"></span></div>
+      </li>
+      <li><h3>Completa tu registro</h3><p>Una breve pre-prueba y la aceptación de los Términos y Condiciones. Uno por persona.</p><a class="btn" id="formBtn" href="https://forms.gle/6SW3EJE3daD82VpT9" target="_blank" rel="noopener">Abrir formulario</a><p class="small" id="formLock" hidden>Se activa al completar el pago.</p></li>
+      <li><h3 id="s3t">Envía la evidencia</h3><p id="s3p">Manda la captura del pago al <span class="num">787-905-3889</span></p><a class="btn" id="wa" href="https://wa.me/17879053889" target="_blank" rel="noopener">Enviar por WhatsApp</a></li>
     </ol>
-    <p class="note">Al recibir el formulario y el comprobante, tu espacio queda confirmado y te enviamos la ubicación del curso.</p>
+    <p class="note" id="note">Al recibir el pago y tu registro, tu espacio queda confirmado y te enviamos la ubicación del curso.</p>
   </div>
 </section>
 
@@ -709,6 +718,15 @@ footer .btn{background:#fff;color:#8f3363}
   </div>
 </footer>
 
+<script>
+  // ATH Móvil Business: pega aquí el "Public Token" (ATH Business > Configuración > Desarrollo/API Keys)
+  const ATHM_TOKEN = "";
+  const ATHM_Checkout = { env: 'production', publicToken: ATHM_TOKEN, timeout: 600, orderType: '', theme: 'btn', lang: 'es', total: 85, subtotal: 85, tax: 0, metadata1: '', metadata2: '', items: [{name:"Curso CPR Pediátrico", description:"Placenta Vida", quantity:"1", price:"85", tax:"0", metadata:""}], phoneNumber: "" };
+  async function authorizationATHM(){ let r = null; try { r = await authorization(); } catch (e) {} window.onATHPaid && window.onATHPaid(r); }
+  async function cancelATHM(){ try { await findPaymentATHM(); } catch (e) {} }
+  async function expiredATHM(){ try { await findPaymentATHM(); } catch (e) {} }
+</script>
+<script src="https://payments.athmovil.com/api/modal/js/athmovil_base.js" onload="window.athReady=true" async></script>
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -775,12 +793,33 @@ footer .btn{background:#fff;color:#8f3363}
     $('sumTot').innerHTML = (tot < reg ? `<s>$${reg}</s>` : "") + "Total: $" + tot;
     $('pickTxt').textContent = "Tu selección: " + txt + " · $" + tot;
     $('payAmt').textContent = "$" + tot;
+    ATHM_Checkout.total = tot; ATHM_Checkout.subtotal = tot;
+    ATHM_Checkout.metadata1 = (sel.id + " " + qty + "p").slice(0, 40); ATHM_Checkout.metadata2 = "CPR Pediatrico";
+    ATHM_Checkout.items = [{name: "Curso CPR Pediátrico " + sel.day + " " + sel.mon, description: qty + (qty === 1 ? " persona" : " personas"), quantity: "1", price: String(tot), tax: "0", metadata: ""}];
     $('wa').href = "https://wa.me/17879053889?text=" + encodeURIComponent(`Hola, separé el curso de CPR Pediátrico: ${txt}. Envío mi evidencia de pago de $${tot}.`);
   }
   $('dates').addEventListener('click', e => { const b = e.target.closest('.date'); if (!b || b.disabled) return; sel = DATES.find(d => d.id === b.dataset.id); render(); });
   $('qMinus').onclick = () => { qty = Math.max(1, qty - 1); render(); };
   $('qPlus').onclick = () => { qty = Math.min(12, qty + 1); render(); };
   render();
+
+  // Pago en línea con ATH Móvil (solo si hay token y la librería cargó)
+  const athOn = () => ATHM_TOKEN && window.athReady;
+  const setMode = () => {
+    if (!athOn()) return;
+    $('athWrap').hidden = false; $('payManual').hidden = true;
+    $('formBtn').classList.add('locked'); $('formLock').hidden = false;
+    $('s3t').textContent = "Recibe tu confirmación"; $('s3p').textContent = "Te escribimos con la ubicación del curso. ¿Dudas? Escríbenos.";
+    $('wa').textContent = "Escríbenos por WhatsApp";
+  };
+  setTimeout(setMode, 1200); window.addEventListener('load', setMode);
+  window.onATHPaid = r => {
+    $('paidBox').hidden = false; $('athWrap').hidden = true;
+    const ref = r && (r.data && (r.data.referenceNumber || r.data.ecommerceId));
+    $('paidRef').textContent = ref ? "Referencia: " + ref : "Guarda el recibo de tu app de ATH Móvil.";
+    $('formBtn').classList.remove('locked'); $('formLock').hidden = true;
+    $('formBtn').scrollIntoView({behavior: 'smooth', block: 'center'});
+  };
 
   // Familia
   const PEOPLE = ["Mamá","Papá","Abuela","Abuelo","Tía / tío","Niñera","Cuido","Hermanos mayores","Padrinos"];
