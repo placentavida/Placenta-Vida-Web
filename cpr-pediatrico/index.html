@@ -324,7 +324,7 @@ a{color:inherit}
 /* CTA strips */
 .ctaband{padding:0 max(5vw,16px);margin:clamp(8px,2vw,20px) 0}
 .ctain{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;background:linear-gradient(110deg,#e55da9,#8f3363);color:#fff;border-radius:28px;padding:clamp(22px,3vw,34px) clamp(22px,3.5vw,44px);position:relative;overflow:hidden}
-.ctain::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;background:url(img/logo-icon.png) center/contain no-repeat;opacity:.15;transform:rotate(-14deg);pointer-events:none}
+.ctain::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;background:url(img/logo-icon.webp) center/contain no-repeat;opacity:.15;transform:rotate(-14deg);pointer-events:none}
 .ct1{margin:0;font:400 clamp(24px,3.2vw,36px)/1.1 'Lilita One',sans-serif;max-width:22em}
 .ct2{margin:6px 0 0;font:400 clamp(18px,2.2vw,24px) Pacifico,cursive;color:#ffe3f1}
 .ctain .btn{background:var(--gold);color:#3a2205;position:relative;z-index:1;font-size:17px;min-height:56px;padding:0 30px;animation:pulse 2.6s ease-in-out infinite}
@@ -414,7 +414,7 @@ footer .btn{background:#fff;color:#8f3363}
 @keyframes fade{from{opacity:0}}
 .popcard{position:relative;width:min(460px,100%);text-align:center;color:#fff;border-radius:28px;padding:34px 26px 26px;background:radial-gradient(circle at 20% 0%,#e55da9 0,#8f3363 55%,#5e1d42 100%);box-shadow:0 30px 80px #0006;overflow:hidden;animation:rise .5s cubic-bezier(.2,1.4,.4,1)}
 @keyframes rise{from{transform:translateY(40px) scale(.9);opacity:0}}
-.popcard::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;background:url(img/logo-icon.png) center/contain no-repeat;opacity:.14;transform:rotate(18deg)}
+.popcard::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;background:url(img/logo-icon.webp) center/contain no-repeat;opacity:.14;transform:rotate(18deg)}
 .popx{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:30px;cursor:pointer}
 .popbadge{display:inline-block;background:var(--gold);color:#3a2205;font:700 15px Poppins,sans-serif;padding:6px 16px;border-radius:999px;transform:rotate(-3deg)}
 .popk{margin:14px 0 4px;color:#ffd9ec;font-weight:700}
@@ -444,10 +444,10 @@ footer .btn{background:#fff;color:#8f3363}
 @media(max-width:400px){.meta{grid-template-columns:minmax(0,1fr)}}
 /* Lectura: contraste suficiente en textos pequeños */
 .hero .meta div{background:transparent}
-.pq span,.cloud span.k,.lockall span,section .goals>h3,.fp .peace>h3,.soft h2 .pc,.nicu h2 .pc,.nicu .n8 small{color:var(--plum)}
+.pq span,.cloud span.k,.lockall span,.incl .goals>h3,.fp .peace>h3,.soft h2 .pc,.nicu h2 .pc,.nicu .n8 small{color:var(--plum)}
 .stat.hot .n small{color:#f8d3e5}
 .fp.calm .fear,.fp:not(.calm) .peace{opacity:.8}
-.athbtn,.athbtn span{color:#2a1624}
+.athbtn,.athbtn span{color:#2a1624}.athbtn{gap:.3em}
 .legal{padding-top:18px;font-size:15px}
 </style>
 </head>
@@ -483,7 +483,7 @@ footer .btn{background:#fff;color:#8f3363}
 <button class="chip" id="chip" type="button" hidden>Black Friday · 2 x $125</button>
 
 <header class="bar">
-  <a class="brand" href="#top"><img src="img/logo-icon.png" alt=""><span>Placenta Vida</span></a>
+  <a class="brand" href="#top"><img src="img/logo-icon.webp" alt=""><span>Placenta Vida</span></a>
   <a class="btn" href="#fechas">Separar espacio</a>
 </header>
 <main>
@@ -1029,7 +1029,7 @@ footer .btn{background:#fff;color:#8f3363}
 /* Los videos se descargan solo cuando están por verse */
 (function(){var v=document.querySelectorAll('video[data-auto]');if(!v.length)return;
 if(!('IntersectionObserver' in window)){v.forEach(function(x){x.play()});return}
-var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else e.target.pause()})},{rootMargin:'150px'});
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch)p.catch(function(){})}else if(!e.target.paused)e.target.pause()})},{rootMargin:'150px'});
 v.forEach(function(x){o.observe(x)})})();
 </script>
 </body>
