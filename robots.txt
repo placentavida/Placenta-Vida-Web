@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://placentavida.github.io/Placenta-Vida-Web/sitemap.xml
