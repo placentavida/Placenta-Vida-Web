@@ -341,7 +341,7 @@ label{font-weight:700;font-size:15px;display:grid;gap:6px}
 input[type=text],input[type=email],input[type=tel]{font:16px Nunito,sans-serif;min-height:50px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--w);color:var(--plum)}
 input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{border-color:var(--mag);outline:none}
 .cb{display:flex;gap:10px;align-items:center;font-weight:600}.cb input{flex:none;width:24px;height:24px;accent-color:#87355a}
-.status{padding:16px;display:none}.status.on{display:block}.status.warn{background:var(--oro)}.status.err{background:#fcd5dd}
+.status{padding:16px;display:none}.status.on{display:block}.status.warn{background:var(--oro)}.status.ok{background:#e3f4ea}.status.err{background:#fcd5dd}
 .empty{background:var(--w);padding:24px;box-shadow:0 12px 24px -12px #5e244055}
 </style>
 <section class="band rosa" id="fechas" data-dd="7">
@@ -533,6 +533,38 @@ input[type=range]{accent-color:#d99a10}
 footer{border-top:1px solid var(--gold2)}
 .btn{white-space:nowrap}.fixbar .btn{padding:0 18px;letter-spacing:.03em}.fixbar span{font-size:15px}
 </style>
+<style>
+#buttonATHMBP{display:none!important}#ATHMovil_Checkout_Button_payment{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+.athpop{position:fixed;inset:0;z-index:200;background:#5e2440d9;display:grid;place-items:center;padding:18px}.athpop[hidden]{display:none}
+.athcard{background:#fff;max-width:420px;width:100%;padding:28px 22px 22px;position:relative;box-shadow:0 20px 40px #0005;text-align:center;border-top:5px solid #f58220}
+.athcard .x{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;font-size:28px;color:#87355a;cursor:pointer}
+.athlogo{display:inline-block;background:#f58220;color:#fff;font:700 15px Nunito,sans-serif;padding:5px 14px;border-radius:99px}
+.athcard h3{margin:12px 0 4px;font-size:28px}.athcard .what{color:#5e2440;font-size:15px;margin:0 0 14px}
+.athcard input{width:100%;font:700 24px Nunito,sans-serif;text-align:center;min-height:56px;border:2px solid #f0c0cc;border-radius:12px;color:#5e2440}
+.athcard input:focus{outline:none;border-color:#f58220}
+.athbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border:0;border-radius:14px;background:#f58220;color:#fff;font:800 18px Nunito,sans-serif;cursor:pointer;margin-top:14px}
+.athcard .err{color:#b3261e;font-weight:700;margin:8px 0 0}.athcard .end{font-size:14px;color:#5e2440;margin:12px 0 0}
+</style>
+<div class="athpop" id="athPop" hidden role="dialog" aria-modal="true" aria-labelledby="athT"><div class="athcard">
+  <button class="x" id="athX" type="button" aria-label="Cerrar">×</button>
+  <div id="athA">
+    <span class="athlogo">ATH Móvil</span>
+    <h3 id="athT">Pagar $50</h3><p class="what" id="athWhat"></p>
+    <label for="athIn" style="text-align:left">Tu número de ATH Móvil<input id="athIn" type="tel" inputmode="numeric" autocomplete="tel" placeholder="787 000 0000" maxlength="14"></label>
+    <p class="err" id="athErr" hidden>Escribe tu número de 10 dígitos.</p>
+    <button class="athbtn" id="athGo" type="button">Continuar al pago</button>
+    <p class="end">Te llega una notificación a tu app de ATH Móvil. Ábrela y confirma el pago.</p>
+  </div>
+  <div id="athB" hidden></div>
+</div></div>
+<div id="ATHMovil_Checkout_Button_payment"></div>
+<script>
+const ATHM_Checkout = { env: "production", publicToken: "55ee10d48cba46ae50d37b7469f38fede1f1b53c", timeout: 600, orderType: "", theme: "btn", lang: "es", total: 50, subtotal: 50, tax: 0, metadata1: "", metadata2: "", items: [{ name: "Depósito Curso Intensivo de Parto", description: "Placenta Vida", quantity: "1", price: "50", tax: "0", metadata: "" }], phoneNumber: "" };
+async function authorizationATHM() { let r = null; try { r = await authorization(); } catch (e) {} window.onATHPaid && window.onATHPaid(r); }
+async function cancelATHM() { try { await findPaymentATHM(); } catch (e) {} window.onATHCancel && window.onATHCancel(); }
+async function expiredATHM() { try { await findPaymentATHM(); } catch (e) {} window.onATHCancel && window.onATHCancel(); }
+</script>
+<script src="https://payments.athmovil.com/api/modal/js/athmovil_base.js" onload="window.athReady=true" async></script>
 <script>
 {
 /* ===================== CONFIGURACIÓN CENTRAL (ver guía) ===================== */
@@ -559,8 +591,44 @@ if (CONFIG.preview) document.body.classList.add("preview");
 const wa = m => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(m);
 const DIF = [["Lo practicas con tu cuerpo", "Posiciones, respiración, bola y rebozo. Cuando llegue el parto, tu cuerpo ya lo ensayó."], ["Tu acompañante sale con un rol", "Practica contrapresión, contrapeso y masaje, aprende qué decir y cómo defender tu plan de parto."], ["Te lo enseña quien está en la sala de parto", "Una enfermera MSN y doula con 15 años acompañando partos en Puerto Rico."], ["Ves partos de mujeres puertorriqueñas", "Videos de clientas en su proceso, para que sepas cómo se ve y se siente."], ["Te preparas antes de llegar", "Recibes la clase grabada de contracciones antes, más la guía de plan de parto y de preguntas para tu proveedor."], ["Parto, lactancia y primeros días", "Llegas con el parto, la lactancia y los primeros días preparados, no con medio camino."]];
 document.getElementById("dif").innerHTML = DIF.map(d => `<div><b>${d[0]}</b>${d[1]}</div>`).join("");
+let athCtx = null;
+const athPop = document.getElementById("athPop"), athA = document.getElementById("athA"), athB = document.getElementById("athB");
+const closeAth = () => { athPop.hidden = true; };
+document.getElementById("athX").onclick = closeAth;
+athPop.addEventListener("click", e => { if (e.target === athPop) closeAth(); });
+const manualPay = c => `<p style="margin:0 0 12px">En tu app de <b>ATH Móvil</b>, busca <b>Placenta Vida</b> y envía <b>$${CONFIG.deposit}</b>. Luego mándame la captura por WhatsApp y tu cupo queda confirmado.</p><a class="btn m" href="${esc(wa(c.msg + "\nYa envié los $" + CONFIG.deposit + " por ATH Móvil."))}" target="_blank" rel="noopener">Enviar captura por WhatsApp</a>`;
+function payAth(c) {
+  athCtx = c;
+  if (!window.athReady || typeof window.sendATHMPayment !== "function") {
+    if (c.grupal) show("warn", manualPay(c)); else { athA.hidden = true; athB.hidden = false; athB.innerHTML = `<span class="athlogo">ATH Móvil</span><h3>Separa tu privada</h3>` + manualPay(c); athPop.hidden = false; }
+    return;
+  }
+  athA.hidden = false; athB.hidden = true;
+  document.getElementById("athWhat").textContent = c.what; document.getElementById("athErr").hidden = true;
+  athPop.hidden = false; setTimeout(() => document.getElementById("athIn").focus(), 60);
+}
+document.getElementById("athIn").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("athGo").click(); });
+document.getElementById("athGo").onclick = () => {
+  const d = document.getElementById("athIn").value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  if (d.length !== 10) { document.getElementById("athErr").hidden = false; return; }
+  Object.assign(ATHM_Checkout, { total: CONFIG.deposit, subtotal: CONFIG.deposit, phoneNumber: Number(d), metadata1: athCtx.meta1, metadata2: athCtx.meta2, items: [{ name: "Depósito Curso Intensivo de Parto", description: athCtx.what.slice(0, 60), quantity: "1", price: String(CONFIG.deposit), tax: "0", metadata: "" }] });
+  athB.hidden = false; athA.hidden = true; athB.innerHTML = `<span class="athlogo">ATH Móvil</span><h3>Abre tu app</h3><p>Te enviamos la solicitud de $${CONFIG.deposit}. Confírmala en tu app de ATH Móvil.</p>`;
+  try { window.sendATHMPayment(); } catch (e) { athB.innerHTML = `<span class="athlogo">ATH Móvil</span><h3>No pudimos abrir el pago</h3>` + manualPay(athCtx); }
+};
+window.onATHCancel = () => { athB.hidden = false; athA.hidden = true; athB.innerHTML = `<span class="athlogo">ATH Móvil</span><h3>El pago no se completó</h3><p>No se hizo ningún cargo. Puedes intentarlo de nuevo.</p><button class="athbtn" type="button" id="athRetry">Intentar de nuevo</button>`; document.getElementById("athRetry").onclick = () => payAth(athCtx); if (athCtx && athCtx.grupal) show("err", "<b>Pago no completado.</b> Tu cupo todavía no está separado. Intenta de nuevo."); };
+window.onATHPaid = r => {
+  const dd = (r && r.data) || {}, ok = r && (r.status === "success" || dd.ecommerceStatus === "COMPLETED"), ref = dd.referenceNumber || dd.ecommerceId || "";
+  const m2 = athCtx.msg + `\nPagué el depósito de $${CONFIG.deposit} por ATH Móvil.` + (ref ? " Referencia: " + ref : "");
+  const body = ok
+    ? (athCtx.grupal ? `<h3>¡Tu fecha quedó separada!</h3><p><b>${esc(chosen.fecha)}</b><br>${esc(chosen.horario)} · ${esc(chosen.sede)}</p><p>${ref ? "Referencia: " + esc(ref) + "<br>" : ""}Próximos pasos: mándame tus datos por WhatsApp. Te envío la dirección, la clase grabada de contracciones y qué traer.</p>` : `<h3>¡Recibí tus $${CONFIG.deposit}!</h3><p>${ref ? "Referencia: " + esc(ref) + "<br>" : ""}Escríbeme por WhatsApp y coordinamos una fecha especial para ti.</p>`)
+    : `<h3>Estamos verificando tu pago</h3><p>Si ya lo confirmaste en tu app, mándame la captura por WhatsApp.</p>`;
+  const html = `<span class="athlogo">ATH Móvil</span>` + body + `<a class="btn m" href="${esc(wa(m2))}" target="_blank" rel="noopener">Enviar mis datos por WhatsApp</a>`;
+  athA.hidden = true; athB.hidden = false; athB.innerHTML = html; athPop.hidden = false;
+  if (athCtx.grupal) show(ok ? "ok" : "warn", body + `<a class="btn m" href="${esc(wa(m2))}" target="_blank" rel="noopener">Enviar mis datos por WhatsApp</a>`);
+};
 const privMsg = wa("Hola Liz, quiero mi clase privada del Curso Intensivo de Parto. ¿Cómo te envío los $50 para coordinar mi fecha?");
-document.querySelectorAll("#privBtn,.wa2").forEach(a => { a.href = privMsg; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".wa2").forEach(a => { a.href = privMsg; a.target = "_blank"; a.rel = "noopener"; });
+document.getElementById("privBtn").addEventListener("click", e => { e.preventDefault(); payAth({ what: "Depósito · Clase privada · fecha por coordinar", meta1: "privada", meta2: "Intensivo privada", msg: "Hola Liz, quiero mi clase privada del Curso Intensivo de Parto." }); });
 $$(".wa").forEach(a => { a.href = wa("Hola Liz, tengo una pregunta sobre el Curso Intensivo de Parto."); a.target = "_blank"; a.rel = "noopener"; });
 const ico = (id, color, size) => `<svg class="hx" style="width:12px;height:12px;margin:0" aria-hidden="true"><use href="#dia"/></svg>`;
 const HX = '';
@@ -771,12 +839,8 @@ form.addEventListener("submit", e => {
   const n = $("#fN").value.trim(), em = $("#fE").value.trim(), c = $("#fC").value.trim(), a = $("#fA").value.trim(), m = modo();
   if (!n || !/^\S+@\S+\.\S+$/.test(em) || c.replace(/\D/g, "").length < 10) { show("err", "Revisa tu nombre, email y celular (10 dígitos) para continuar."); return; }
   const msg = `Hola Liz, quiero separar mi espacio en el Curso Intensivo de Parto.\nModalidad: ${m === "grupal" ? "Grupal ($197)" : m === "privada" ? "Privada en Gurabo ($279)" : "Privada en mi hogar ($279 + $50 viaje)"}\n${m === "grupal" ? "Fecha: " + chosen.fecha + " (" + chosen.horario + ")" : "Fecha: la coordinamos (vi la del " + chosen.fecha + ")"}\nNombre: ${n}\nEmail: ${em}\nCelular: ${c}\nAcompañante: ${a || "—"}`;
-  if (CONFIG.checkoutUrl && !chosen.demo) {
-    const u = CONFIG.checkoutUrl + (CONFIG.checkoutUrl.includes("?") ? "&" : "?") + "session=" + encodeURIComponent(chosen.id) + "&email=" + encodeURIComponent(em);
-    show("warn", `<b>Pago pendiente.</b> Abre el pago seguro para completar el depósito de $${CONFIG.deposit}. Tu cupo se confirma cuando recibamos el pago.<br><br><a class="btn m" href="${esc(u)}" target="_blank" rel="noopener">Ir al pago de $${CONFIG.deposit}</a>`);
-  } else {
-    show("warn", `<b>El pago en línea todavía no está activado.</b> Envíame tu reserva por WhatsApp y te mando el enlace para el depósito de $${CONFIG.deposit}. Tu cupo queda confirmado al recibir el pago.<br><br><a class="btn m" href="${esc(wa(msg))}" target="_blank" rel="noopener">Enviar mi reserva por WhatsApp</a>${CONFIG.preview ? `<span class="pend" style="margin-top:10px">Falta: enlace de pago (CONFIG.checkoutUrl).</span>` : ""}`);
-  }
+  payAth({ what: `Depósito · Grupal · ${chosen.fecha}`, meta1: (chosen.id + " " + n).slice(0, 40), meta2: "Intensivo grupal", msg, grupal: true });
+
 });
 
 /* Preguntas */
