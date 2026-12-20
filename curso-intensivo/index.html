@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso Intensivo de Parto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rubik:wght@600;700;800;900&family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Liz contándolo con cariño: cercana y delicada, con corazones dibujados.
+   IDEA: un álbum de recortes del curso: polaroids con cinta, notitas, corazones, flores y estrellas dibujados.
+   PICTURE: polaroids (video y foto) que se tocan, se voltean y se mueven.
+   COLOUR+TYPE: colores del logo: crema #fcf0e4, rosa #f0c0cc, rosa fuerte #e6628f, vino #87355a, amarillo #fdaa00. Antes: blanco, rosa palo, rosa chicle, amarillo dorado; magenta y ciruela para letras. DM Serif Display + Rubik grueso + Dancing Script a mano + Nunito; fondo blanco; líneas finas, sombras suaves.
+   LAYOUT: móvil primero; secciones blanco / rosa palo alternadas; garabatos en los bordes; barra fija "Ver fechas". */
+:root{color-scheme:light;--w:#ffffff;--rosa:#fbe8ed;--chicle:#f0c0cc;--oro:#fdaa00;--mag:#87355a;--plum:#5e2440;--soft:#7a4a60;--line:#f2d0d9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--w);color:var(--plum);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:86px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0 0 .35em}
+h2{font-size:clamp(34px,7.5vw,58px)}h3{font-size:24px}
+.hand{font-family:"Dancing Script",cursive;font-weight:700;color:var(--mag)}
+p{margin:0 0 1em;max-width:60ch}
+.band{position:relative;padding:clamp(52px,8vw,110px) max(5vw,18px);overflow:hidden}.wrap{max-width:1140px;margin:0 auto;position:relative;z-index:2}
+.rosa{background:var(--rosa)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:999px;font:800 17px Nunito,sans-serif;text-decoration:none;border:2.5px solid var(--plum);color:var(--plum);background:var(--w);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.btn:hover{transform:rotate(-2deg) scale(1.04)}.btn:active{transform:scale(.92)}
+.btn.m{background:var(--mag);border-color:var(--mag);color:#fff}.btn.o{background:var(--oro);border-color:var(--plum)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.tape{position:absolute;top:-12px;left:50%;width:74px;height:24px;margin-left:-37px;background:var(--oro);opacity:.92;transform:rotate(-4deg);z-index:3}
+.pol{background:var(--w);padding:10px 10px 44px;box-shadow:0 10px 24px -8px #5e244040;position:relative}
+.hx{display:inline-block;width:1.05em;height:1em;vertical-align:-.14em;margin:0 .12em;overflow:visible}
+.hxf{position:absolute;pointer-events:none;z-index:1;animation:fl 7s ease-in-out infinite}
+.dd{position:absolute;pointer-events:none;z-index:1;fill:currentColor;stroke:var(--plum);stroke-width:1.4;stroke-linejoin:round}
+.dd.tw{animation:tw 2.6s ease-in-out infinite}.dd.fl{animation:fl 5s ease-in-out infinite}.dd.sp{animation:sp 9s linear infinite}
+@keyframes tw{50%{transform:scale(.6) rotate(20deg);opacity:.6}}@keyframes fl{50%{transform:translateY(-12px) rotate(8deg)}}@keyframes sp{to{transform:rotate(360deg)}}
+.rv{opacity:0;transform:translateY(34px) rotate(-1deg);transition:opacity .7s,transform .7s cubic-bezier(.2,1.3,.4,1)}.rv.in{opacity:1;transform:none}
+.pend{display:none;border:2px dashed var(--soft);border-radius:14px;padding:14px;color:var(--soft);font-size:15px;background:var(--w)}body.preview .pend{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.6-4.6-9.6-9.3C1 7.6 3.4 4.5 6.6 4.5c2.2 0 3.9 1.3 5.4 3.3 1.5-2 3.2-3.3 5.4-3.3 3.2 0 5.6 3.1 4.2 6.7-2 4.7-9.6 9.3-9.6 9.3z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.8 6.1 6.6.7-4.9 4.5 1.4 6.6L12 17l-5.9 3.4 1.4-6.6-4.9-4.5 6.6-.7z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1.5c.8 5.6 3 8.5 10.5 10.5-7.5 2-9.7 4.9-10.5 10.5-.8-5.6-3-8.5-10.5-10.5C9 10 11.2 7.1 12 1.5z"/></symbol>
+  <symbol id="flower" viewBox="0 0 24 24"><g><circle cx="12" cy="5.5" r="4.2"/><circle cx="18.2" cy="10" r="4.2"/><circle cx="15.8" cy="17.3" r="4.2"/><circle cx="8.2" cy="17.3" r="4.2"/><circle cx="5.8" cy="10" r="4.2"/></g><circle cx="12" cy="12" r="3.3" fill="#fdaa00"/></symbol>
+  <symbol id="dia" viewBox="0 0 24 24"><path d="M12 2.5l2.3 7.2L21.5 12l-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3z" fill="#d99a10"/></symbol>
+  <symbol id="hb" viewBox="0 0 34 32"><path d="M16 28.5C9 23.6 3 18.8 3 12.2 3 8.2 6.1 5 10 5c2.6 0 4.7 1.4 6 3.5C17.3 6.4 19.4 5 22 5c3.9 0 7 3.2 7 7.2 0 6.6-6 11.4-13 16.3z" fill="#f0c0cc" stroke="#d99a10" stroke-width="1.2" stroke-linejoin="round"/><path d="M7.6 11c.5-1.9 1.9-3.1 3.6-3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M29.5 1.5l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#fdaa00"/></symbol>
+</svg>
+
+<style>
+.prevbar{display:none;background:var(--oro);font-size:14px;padding:8px 18px;text-align:center}body.preview .prevbar{display:block}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(5vw,16px);background:var(--w);border-bottom:2px dashed var(--line)}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+</style>
+<div class="prevbar">Vista previa: lo marcado con línea punteada falta por completar y se oculta en la versión pública.</div>
+<header class="top">
+  <a href="#inicio"><img src="media/logo.png" alt="Placenta Vida" style="height:46px;width:auto;display:block"></a>
+  <a class="btn m boom" href="#fechas">Ver fechas</a>
+</header>
+
+<style>
+.hero .wrap{display:grid;gap:26px}
+.hero h1{font-size:clamp(42px,10vw,82px);margin-bottom:4px}
+.hero .sub{font-size:clamp(28px,6vw,40px);display:inline-block;transform:rotate(-2deg);margin-bottom:18px}
+.hero .sub svg{width:.8em;height:.8em;vertical-align:-.05em;color:var(--chicle)}
+.stack{position:relative;height:clamp(380px,100vw,520px);margin:0 auto;width:min(100%,460px)}
+.stack .pol{position:absolute;width:58%;cursor:pointer;transition:transform .5s cubic-bezier(.3,1.5,.5,1),z-index 0s;border:0;font:inherit;color:inherit;text-align:center}
+.stack .pol video,.stack .pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.stack .pol .cap{position:absolute;left:0;right:0;bottom:8px;font:700 19px "Dancing Script",cursive}
+.stack .pol:nth-of-type(1){left:0;top:4%;transform:rotate(-7deg)}
+.stack .pol:nth-of-type(2){right:0;top:0;transform:rotate(6deg)}
+.stack .pol:nth-of-type(3){left:21%;top:30%;transform:rotate(-2deg)}
+.stack .pol.top{z-index:5;transform:rotate(0) scale(1.06)!important}
+.note{background:var(--oro);padding:14px 18px;font:700 20px/1.3 "Dancing Script",cursive;transform:rotate(1.5deg);box-shadow:0 8px 16px -8px #5e244055;display:inline-block}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hpp{position:absolute;right:0;bottom:-6px;z-index:6;width:46px;height:46px;border-radius:50%;border:2px solid var(--plum);background:var(--w);color:var(--plum);cursor:pointer}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;min-height:calc(100vh - 66px)}}
+</style>
+<section class="band rosa hero" id="inicio" data-dd="5">
+<div class="wrap">
+  <div class="rv in">
+    <h1>Prepárate para vivir tu parto</h1>
+    <div class="sub hand">con confianza, calma y control ♡</div>
+    <p style="font-size:19px">Vas a tus citas, pero ¿sabes qué hacer cuando empiece la primera contracción? En este espacio diseñado para ti y tu acompañante practicarán el parto, el manejo del dolor y lactancia.</p>
+    <div class="note">Clase grupal o privada · Separa con $50 · Gurabo, PR</div>
+    <div class="ctas"><a class="btn m boom" href="#fechas">Separa tu fecha con $50</a><a class="btn" href="#album">Mira cómo practicamos</a></div>
+  </div>
+  <div class="stack" id="stack" aria-label="Fotos del curso. Toca una para traerla al frente.">
+    <button class="pol" aria-label="Traer al frente: masaje lumbar"><span class="tape"></span><video src="media/masaje-lumbar.mp4" poster="media/masaje-lumbar.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="cap">masaje lumbar ♡</span></button>
+    <button class="pol" aria-label="Traer al frente: paso en la bola"><span class="tape" style="background:var(--chicle)"></span><img src="media/pareja-bola.jpg" alt="Pareja practicando un paso en la bola"><span class="cap">paso en la bola ♡</span></button>
+    <button class="pol" aria-label="Traer al frente: balanceo en pareja"><span class="tape"></span><video src="media/baile.mp4" poster="media/baile.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="cap">balanceo en pareja ♡</span></button>
+    <button class="hpp" id="hpp" aria-label="Pausar videos">❚❚</button>
+  </div>
+</div>
+</section>
+
+<style>
+.washi{background:var(--chicle);transform:rotate(-1.6deg);margin:-16px -12px 0;position:relative;z-index:4;overflow:hidden;border-block:2px dashed var(--w)}
+.washi.y{background:var(--oro);transform:rotate(1.3deg)}
+.washi div{display:flex;width:max-content;animation:mq 30s linear infinite;font:700 24px "Dancing Script",cursive;padding:10px 0;white-space:nowrap}
+.washi.y div{animation-direction:reverse}.washi span{padding:0 16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="washi" aria-hidden="true"><div id="w1"></div></div>
+
+<style>
+.liz{display:grid;gap:30px;align-items:center}
+.liz .pol{width:min(78vw,320px);justify-self:center;rotate:-4deg}
+.liz .pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.liz .pol .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 22px "Dancing Script",cursive;color:var(--mag)}
+.cred{font:700 15px/1.7 Nunito,sans-serif;color:#87355a;letter-spacing:.02em;margin:2px 0 14px}.cred i{font-style:normal;color:#d99a10;font-size:11px;margin:0 6px;vertical-align:2px}
+@media(min-width:900px){.liz{grid-template-columns:320px 1fr;gap:64px}}
+</style>
+<section class="band" id="liz" data-dd="6">
+<div class="wrap liz">
+  <div class="pol rv"><span class="tape" style="background:var(--chicle)"></span><img src="media/liz-corazon.jpg" alt="Lizbeth Palacios haciendo un corazón con las manos" loading="lazy" style="object-position:50% 20%"><span class="cap">desde el 2011 ♡</span></div>
+  <div class="rv">
+    <h2>Hola, soy <span class="hand">Liz</span></h2>
+    <p class="cred">Enfermera MSN, RN <i>✦</i> Doula certificada <i>✦</i> Educadora perinatal <i>✦</i> 15 años acompañando partos</p>
+    <p>Soy Liz Palacios. Desde el 2011 acompaño familias en Puerto Rico desde que planifican, en el embarazo, en el parto, en el posparto, en la lactancia y en la crianza.</p>
+    <p><b>Mi compromiso contigo en este curso</b> es que salgas de aquí sabiendo qué hacer:</p><ul class="promise"><li><svg style="width:11px;height:11px;flex:none;margin-top:8px" aria-hidden="true"><use href="#dia"/></svg><span>Reconocer cuándo empezó tu parto y cuándo es momento de salir.</span></li><li><svg style="width:11px;height:11px;flex:none;margin-top:8px" aria-hidden="true"><use href="#dia"/></svg><span>Tener herramientas para transitar cada contracción.</span></li><li><svg style="width:11px;height:11px;flex:none;margin-top:8px" aria-hidden="true"><use href="#dia"/></svg><span>Que tu acompañante sepa cómo apoyarte y cómo defender tu plan de parto.</span></li><li><svg style="width:11px;height:11px;flex:none;margin-top:8px" aria-hidden="true"><use href="#dia"/></svg><span>Empezar la lactancia con confianza desde la primera toma.</span></li></ul>
+    <p class="hand" style="font-size:26px;margin:0">Tu parto va a suceder… la diferencia es cómo decides vivirlo.</p>
+  </div>
+</div>
+</section>
+
+<style>
+.flips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:26px}
+.fp{perspective:1000px;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.fp .in{position:relative;aspect-ratio:3/4.3}
+.fp:nth-child(odd) .in{rotate:-2.5deg}.fp:nth-child(even) .in{rotate:2.5deg}
+
+.fp .f,.fp .b{position:absolute;inset:0;transition:opacity .45s ease,transform .45s cubic-bezier(.3,1.3,.5,1)}.fp.on .f{opacity:0}.fp .b{opacity:0;transform:scale(.94);pointer-events:none}.fp.on .b{opacity:1;transform:none}
+.fp .f{display:grid;grid-template-rows:minmax(0,1fr) auto;padding-bottom:12px}
+.fp .f video,.fp .f img{width:100%;height:100%;object-fit:cover;display:block}
+.fp .f .t{font:700 clamp(16px,3.8vw,21px)/1.15 "Dancing Script",cursive;padding:8px 2px 0;text-align:center}
+.fp .b{background:var(--oro);padding:16px;display:grid;align-content:center;gap:8px;font-size:clamp(14px,3.4vw,16.5px);line-height:1.4}
+.fp .b b{font:700 clamp(18px,4.4vw,23px)/1.1 "Dancing Script",cursive;color:var(--mag)}
+.fp .hint{position:absolute;top:-10px;right:-6px;z-index:3;background:var(--mag);color:#fff;font:700 13px "Dancing Script",cursive;padding:2px 9px;border-radius:99px;rotate:8deg}
+@media(min-width:900px){.flips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="band" id="album" data-dd="7">
+<div class="wrap">
+  <h2 class="rv">Esto no es una clase más. <span class="hand">Aquí tu cuerpo aprende.</span></h2>
+  <p class="rv" style="font-size:19px">Practicas cada movimiento hasta que tu cuerpo lo recuerda, y vas entendiendo la fisiología del parto: qué está pasando y por qué te ayuda cada posición.</p>
+  <p class="rv">Toca cada polaroid para voltearla y ver qué practicamos en el salón.</p>
+  <div class="flips" id="flips"></div>
+  <p style="margin-top:40px"><a class="btn m boom" href="#fechas">Quiero practicar esto ♡</a></p>
+</div>
+</section>
+
+<style>
+.th{display:grid;gap:26px;align-items:center}
+.wavebox{width:min(100%,340px);justify-self:center;background:var(--w);padding:18px 16px 14px;box-shadow:0 14px 34px -20px #5e244055;position:relative;outline:1px solid #f5d48a;outline-offset:-7px}
+.wavebox>svg{display:block;width:100%;height:auto}
+.wavebox .cap{display:block;text-align:center;font:italic 500 21px "Dancing Script",cursive;color:var(--mag);margin-top:6px}
+.th .pol{width:min(100%,330px);justify-self:center;rotate:3deg}
+.th .pol video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.th .pol .cap{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 20px "Dancing Script",cursive}
+.num{font:400 clamp(80px,20vw,140px)/.9 "Dancing Script",cursive;color:var(--mag);display:flex;align-items:flex-end;gap:10px}
+.num small{font:700 26px "Dancing Script",cursive;color:var(--plum);padding-bottom:10px}
+input[type=range]{width:100%;height:44px;accent-color:#87355a;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font:700 17px "Dancing Script",cursive;color:var(--soft)}
+.tips{display:grid;gap:14px;margin-top:16px}
+.tip{background:var(--w);padding:14px 16px;box-shadow:0 6px 14px -8px #5e244055;rotate:-1deg}.tip:nth-child(2){rotate:1deg;background:var(--chicle)}
+.tip b{display:block;font:700 19px "Dancing Script",cursive;color:var(--mag)}.tip:nth-child(2) b{color:var(--plum)}
+@media(min-width:900px){.th{grid-template-columns:1fr 330px;gap:60px}}
+</style>
+<section class="band rosa" id="termo" data-dd="7">
+<div class="wrap th">
+  <div class="rv">
+    <h2>El termómetro de la <span class="hand">contracción</span></h2>
+    <p>Mueve la barrita: ¿qué tan fuerte está? Te enseño qué haces tú y qué hace tu acompañante en cada momento.</p>
+    <div class="num"><span id="tN">3</span><small>de 10 · <span id="tP"></span></small></div>
+    <label for="tR" class="eyebrow" style="margin:14px 0 0">Intensidad</label>
+    <input type="range" id="tR" min="1" max="10" value="3" aria-describedby="tP">
+    <div class="scale"><span>suavecita</span><span>¡ya no puedo más!</span></div>
+    <div class="tips"><div class="tip"><b>Tú ♡</b><span id="tT"></span></div><div class="tip"><b>Tu acompañante ♡</b><span id="tA"></span></div></div>
+  </div>
+  <div class="wavebox rv"><svg id="wave" viewBox="0 0 320 300" role="img" aria-label="Curva de la contracción"></svg><span class="cap" id="tC"></span></div>
+</div>
+</section>
+
+<style>
+.qz{display:grid;gap:26px;align-items:center}
+.sticky{background:var(--oro);padding:clamp(20px,4vw,30px);box-shadow:0 14px 26px -12px #5e244066;rotate:-1.5deg;min-height:320px;display:grid;align-content:start;gap:14px;position:relative}
+.sticky .tape{background:var(--chicle)}
+.dots{display:flex;gap:8px}.dots svg{width:24px;height:24px;color:var(--w)}.dots svg.on{color:var(--mag)}
+.qq{font:700 clamp(24px,5vw,30px)/1.15 "Dancing Script",cursive}
+.qb{display:flex;gap:10px;flex-wrap:wrap}.qb .btn{flex:1;min-width:120px}
+.qr{font:400 clamp(70px,17vw,110px)/.9 "Dancing Script",cursive;color:var(--mag)}
+@media(min-width:900px){.qz{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="quiz" data-dd="6">
+<div class="wrap qz">
+  <div class="rv">
+    <h2>¿Tu acompañante está <span class="hand">listo?</span></h2>
+    <p>Cinco preguntitas. Contéstenlas juntos y con toda la honestidad del mundo.</p>
+  </div>
+  <div class="sticky rv" id="qcard" aria-live="polite"></div>
+</div>
+</section>
+
+<div class="washi y" aria-hidden="true"><div id="w2"></div></div>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 0;margin-top:20px}
+.tabs button{flex:none;border:2px solid var(--plum);border-bottom:0;border-radius:14px 14px 0 0;padding:10px 16px;font:700 17px "Dancing Script",cursive;color:var(--plum);cursor:pointer;min-height:46px;transition:transform .2s}
+.tabs button[aria-selected=true]{transform:translateY(-6px)}
+.page{border:2px solid var(--plum);border-radius:0 18px 18px 18px;padding:clamp(18px,4vw,30px);display:grid;gap:22px;background:var(--w)}
+.artf{width:min(70%,220px);justify-self:center;aspect-ratio:1;border-radius:50%;padding:10px;outline:1px solid #f5d48a;outline-offset:6px;animation:fl 8s ease-in-out infinite}
+.artf svg{width:100%;height:100%;display:block}
+.page .pol{width:min(100%,260px);rotate:-3deg;justify-self:center}
+.page .pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.page ul{list-style:none;margin:0;padding:0}
+.page li{padding:9px 0 9px 34px;border-bottom:1.5px solid var(--line);position:relative}
+.page li svg{position:absolute!important;left:2px;top:12px;width:22px;height:22px}
+.page .tail{font:700 22px "Dancing Script",cursive;color:var(--mag);margin:14px 0 0}
+@media(min-width:900px){.page{grid-template-columns:260px 1fr;align-items:start}}
+</style>
+<section class="band rosa" id="temario" data-dd="7">
+<div class="wrap">
+  <h2 class="rv">Lo que vas a <span class="hand">aprender</span></h2>
+  <p class="rv">Toca cada pestañita del cuaderno.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="page" role="tabpanel" id="page" aria-live="polite"></div>
+</div>
+</section>
+
+
+
+<style>
+.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;margin-top:26px}
+.wall figure{margin:0}
+.wall button{display:block;width:100%;border:0;font:inherit;color:inherit;cursor:zoom-in;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.wall figure:nth-child(3n+1) button{rotate:-3deg}.wall figure:nth-child(3n+2) button{rotate:2deg}.wall figure:nth-child(3n) button{rotate:-1deg}
+.wall button:hover{transform:scale(1.05) rotate(2deg)}
+.wall img,.wall video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.wall .cap{position:absolute;left:6px;right:6px;bottom:6px;text-align:center;font:700 15px/1.15 "Dancing Script",cursive}
+@media(min-width:760px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}}
+.wall figure:nth-child(3){grid-column:1/-1;width:min(60%,280px);justify-self:center}@media(min-width:760px){.wall figure:nth-child(3){grid-column:auto;width:auto}}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,480px);width:100%}
+dialog::backdrop{background:#5e2440e6}
+dialog .pol{padding-bottom:12px}dialog video,dialog img{display:block;width:100%;max-height:74vh;object-fit:contain;background:#000}
+dialog p{margin:10px 4px 0;font:700 20px "Dancing Script",cursive;text-align:center}
+dialog .x{position:absolute;top:-14px;right:-10px;width:46px;height:46px;border-radius:50%;border:2px solid var(--plum);background:var(--oro);color:var(--plum);font-size:20px;cursor:pointer;z-index:4}
+</style>
+<section class="band rosa" id="galeria" data-dd="6">
+<div class="wrap">
+  <h2 class="rv">Resultado de <span class="hand">la experiencia</span></h2>
+  <p class="rv">Experiencias de clientas que tomaron este curso y que acompañamos en su parto y posparto. <b>Tú también puedes.</b></p>
+  <div class="gnav2"><button id="wPrev" aria-label="Anterior">←</button><button id="wNext" aria-label="Siguiente">→</button></div>
+  <div class="wall" id="wall" tabindex="0" aria-label="Experiencias de parto de clientas"></div>
+  <div class="pend" style="margin-top:20px">[FOTOS NUEVAS: AMBIENTE DEL SALÓN · CUIDADO DEL RECIÉN NACIDO · MÁS PAREJAS PRACTICANDO] Envíame más fotos o clips para llenar el álbum sin repetir.</div>
+</div>
+<dialog id="lb"><div class="pol" style="position:relative"><button class="x" id="lbX" aria-label="Cerrar">✕</button><div id="lbB"></div></div></dialog>
+</section>
+
+<style>
+.incw{display:grid;gap:30px;align-items:start}
+.tk{background:var(--chicle);padding:26px;position:relative;rotate:-2deg;box-shadow:0 14px 26px -12px #5e244066}
+.tk .p{font:400 92px/.9 "Dancing Script",cursive;color:var(--plum)}
+.tk .row{display:flex;justify-content:space-between;gap:10px;font-weight:700;white-space:nowrap;padding:6px 0;border-bottom:2px dashed var(--w)}
+.mods2{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px;max-width:820px}
+.mc{background:var(--rosa);padding:26px;position:relative;box-shadow:0 14px 26px -12px #5e244066;rotate:-1.2deg}.mc:nth-child(2){rotate:1.2deg}
+.mc .pr{font:800 54px/1 Rubik,sans-serif;color:#87355a;margin:4px 0 12px}
+.mc ul{list-style:none;padding:0;margin:0 0 18px}.mc li{padding:8px 0;border-bottom:1.5px dashed #fff;font-weight:600}
+.dif{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:26px}
+.dif div{background:#fff;padding:20px;box-shadow:0 10px 22px -12px #5e244055;border-top:4px solid #e6628f}
+.dif b{display:block;font:800 20px/1.2 Rubik,sans-serif;color:#87355a;margin-bottom:6px}
+.checks{list-style:none;margin:0;padding:0;columns:2 250px;column-gap:28px}
+.checks li{break-inside:avoid;padding:8px 0 8px 34px;position:relative;font-weight:600;border-bottom:1.5px solid var(--line)}
+.checks li svg{position:absolute!important;left:0;top:10px;width:24px;height:24px}
+.checks li.bono{background:var(--oro);padding:10px 10px 10px 40px;border:0;rotate:-1deg;margin-bottom:10px}.checks li.bono svg{left:8px;top:12px}
+@media(min-width:900px){.incw{grid-template-columns:340px 1fr;gap:60px}}
+</style>
+<section class="band rosa" id="distinto" data-dd="6">
+<div class="wrap">
+  <h2 class="rv">¿Por qué este curso es <span class="hand">distinto?</span></h2>
+  <p class="rv" style="font-size:19px">Puedes ver videos, leer y tomar otras clases. Pero saber qué pasa en un parto no es lo mismo que saber qué hacer cuando la contracción te llega a las 3 de la mañana.</p>
+  <div class="dif" id="dif"></div>
+  <p class="hand rv" style="font-size:28px;margin:28px 0 0">La diferencia entre saberlo y haberlo practicado se nota cuando llega el momento.</p>
+  <p style="margin-top:20px"><a class="btn m boom" href="#incluye">Quiero prepararme así</a></p>
+</div>
+</section>
+
+<style>
+.tst{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:26px}
+.tst blockquote{margin:0;background:#fff;padding:28px 24px 22px;position:relative;box-shadow:0 14px 28px -14px #5e244066;border-left:4px solid #e6628f;rotate:-.8deg;font-size:17px;line-height:1.6}
+.tst blockquote:nth-child(2){rotate:.8deg;background:var(--rosa)}
+.tst blockquote::before{content:"\201C";position:absolute;top:-30px;left:14px;font:400 90px/1 "DM Serif Display",serif;color:#fdaa00}
+.tst cite{display:block;margin-top:14px;font:700 22px "Dancing Script",cursive;color:#87355a;font-style:normal}
+</style>
+<section class="band" id="testimonios" data-dd="6">
+<div class="wrap">
+  <h2 class="rv">Lo que dicen <span class="hand">al salir de la clase</span></h2>
+  <div class="tst">
+    <blockquote class="rv">Ahora sí siento que puedo parir jajaja porque estaba demasiado de asustada con tanta incertidumbre y ahora sí tengo una base de lo que voy hacer y lo que necesito saber. Me encantó lo clara que fuiste con todos y la paz que me brindaste.<cite>Clienta del Curso Intensivo</cite></blockquote>
+    <blockquote class="rv">Gracias por darme a mí y a mi esposo la confrontación que necesitábamos. Gracias por darme una perspectiva de que puedo parir en paz y respeto. Gracias por no dudar de mí y darme ese empujón para fortalecerme y creer en mí misma.<cite>J., Curso Intensivo de Parto</cite></blockquote>
+  </div>
+  <p style="margin-top:30px"><a class="btn m boom" href="#incluye">Quiero sentirme así</a></p>
+</div>
+</section>
+
+<section class="band" id="incluye" data-dd="6">
+<div class="wrap">
+  <h2 class="rv">Escoge tu <span class="hand">modalidad</span></h2>
+  <p class="rv">El contenido es el mismo. Cambia con quién la tomas y cuántos acompañantes traes.</p>
+  <div class="mods2">
+    <div class="mc rv"><span class="tape"></span>
+      <div class="hand" style="font-size:26px">Grupal</div><div class="pr">$197</div>
+      <ul><li>Con otras familias, en Gurabo</li><li>Tú + 1 acompañante</li><li>Escoges una fecha del calendario</li><li>Separas con $50 y el resto, el día de la clase</li></ul>
+      <a class="btn m boom" href="#fechas" style="width:100%">Ver fechas</a>
+    </div>
+    <div class="mc rv" style="background:var(--chicle)"><span class="tape" style="background:var(--oro)"></span>
+      <div class="hand" style="font-size:26px">Privada</div><div class="pr">$279</div>
+      <ul><li>Solo tu familia, en Gurabo o en tu hogar (+$50 de viaje)</li><li>Tú + hasta 3 acompañantes</li><li>Separas con $50 y el resto, el día de la clase</li></ul>
+      <p style="font-weight:700;margin:0 0 14px">Si quieres tu clase privada, envía tus $50 y coordinamos una fecha especial para ti.</p>
+      <a class="btn m" id="privBtn" href="#" style="width:100%">Separar mi privada con $50</a>
+    </div>
+  </div>
+  <h3 class="rv" style="margin-top:44px">Las dos incluyen</h3>
+  <ul class="checks rv" id="checks"></ul>
+</div>
+</section>
+
+
+
+<style>
+.sess{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:24px 0}
+.sc{background:var(--w);padding:22px;position:relative;display:grid;gap:8px;box-shadow:0 12px 24px -12px #5e244055;rotate:-1deg;transition:rotate .3s}
+.sc:nth-child(even){rotate:1.2deg}.sc:hover{rotate:0deg}
+.sc .d{font:400 26px "Dancing Script",cursive}.sc .meta{color:var(--soft);font-size:15px}.sc .left{font:700 20px "Dancing Script",cursive;color:var(--mag)}
+.sc.full{opacity:.6}.sc.sel{outline:3px solid var(--mag);outline-offset:4px}
+form.book{display:none;background:var(--w);padding:clamp(18px,4vw,32px);gap:16px;max-width:720px;position:relative;box-shadow:0 14px 30px -14px #5e244066}
+form.book.on{display:grid}
+.sum{background:var(--rosa);padding:16px;display:grid;gap:6px}.sum div{display:flex;justify-content:space-between;gap:10px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input[type=text],input[type=email],input[type=tel]{font:16px Nunito,sans-serif;min-height:50px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--w);color:var(--plum)}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{border-color:var(--mag);outline:none}
+.cb{display:flex;gap:10px;align-items:center;font-weight:600}.cb input{flex:none;width:24px;height:24px;accent-color:#87355a}
+.status{padding:16px;display:none}.status.on{display:block}.status.warn{background:var(--oro)}.status.err{background:#fcd5dd}
+.empty{background:var(--w);padding:24px;box-shadow:0 12px 24px -12px #5e244055}
+</style>
+<section class="band rosa" id="fechas" data-dd="7">
+<div class="wrap">
+  <h2 class="rv">Fechas de la clase <span class="hand">grupal</span></h2>
+  <p>Escoge tu fecha y sepárala con $50. ¿Prefieres la privada? Envía tus $50 y coordinamos una fecha especial para ti: <a href="#" class="wa2" style="color:var(--mag);font-weight:800">escríbeme por WhatsApp</a>.</p>
+  <div class="sess" id="sess"></div>
+  <form class="book" id="book" novalidate>
+    <span class="tape"></span>
+    <h3>Tu reserva ♡</h3>
+    <div class="sum" id="sum"></div>
+    <label>Tu nombre<input type="text" id="fN" autocomplete="name" required></label>
+    <label>Email<input type="email" id="fE" autocomplete="email" required></label>
+    <label>Celular<input type="tel" id="fC" autocomplete="tel" required></label>
+    <label>Nombre de tu acompañante o acompañantes (opcional)<input type="text" id="fA"></label>
+    <input type="radio" name="fM" value="grupal" checked hidden>
+    <button class="btn m" id="payBtn" type="submit">Pagar $50 y separar</button>
+    <div class="status" id="st" role="status"></div>
+  </form>
+</div>
+</section>
+
+<style>
+.faqs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
+.faqs details{background:var(--w);padding:4px 18px;box-shadow:0 10px 20px -12px #5e244055;rotate:-.8deg}
+.faqs details:nth-child(3n+2){background:var(--rosa);rotate:.8deg}.faqs details:nth-child(3n){background:var(--chicle);rotate:-.4deg}
+.faqs summary{cursor:pointer;font:700 21px/1.2 "Dancing Script",cursive;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+.faqs summary::-webkit-details-marker{display:none}.faqs summary::after{content:"+";font:800 26px Rubik;color:var(--mag);transition:transform .3s}.faqs details[open] summary::after{transform:rotate(45deg)}
+.faqs .p2{display:none;font-size:14px;color:var(--soft);border:1px dashed var(--soft);padding:6px 10px;margin-bottom:12px}body.preview .faqs .p2{display:block}
+</style>
+<section class="band" id="faq" data-dd="5">
+<div class="wrap">
+  <h2 class="rv">Preguntas <span class="hand">frecuentes</span></h2>
+  <div class="faqs" id="faqs"></div>
+  <p style="margin-top:24px">¿Otra duda? <a href="#" class="wa" style="color:var(--mag);font-weight:800">Escríbeme por WhatsApp</a> · 787-905-3889</p>
+</div>
+</section>
+
+<style>
+.fin{background:var(--chicle);text-align:center}
+.fin h2{font-size:clamp(40px,9vw,80px);max-width:15ch;margin-inline:auto}
+.fin .ctas{justify-content:center}
+.fin .tapme{font:700 18px "Dancing Script",cursive;color:var(--plum);margin-top:16px}
+footer{padding:28px max(5vw,18px);font-size:15px;color:var(--soft);text-align:center}
+.fixbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 10px 10px 18px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:var(--plum);color:#fff;border-radius:999px;transform:translateY(140%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.fixbar.on{transform:none}.fixbar .btn{min-height:46px}
+@media(min-width:900px){.fixbar{display:none}body{padding-bottom:0}}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+</style>
+<section class="band fin" id="final" data-dd="10">
+<div class="wrap">
+  <h2 class="rv">Tu parto va a suceder… <span class="hand">la diferencia es cómo decides vivirlo.</span></h2>
+  <p style="margin:0 auto 26px">Ellas lo lograron, y tú también puedes. Separa tu fecha con $50, trae a tu acompañante de parto y ven a practicar.</p>
+  <div class="ctas"><a class="btn m boom" href="#fechas">Separar mi fecha</a><a class="btn wa" href="#">Preguntar por WhatsApp</a></div>
+  
+</div>
+</section>
+<footer><img src="media/logo.png" alt="Placenta Vida" style="height:54px;display:block;margin:0 auto 10px">Lizbeth Palacios Rivera, MSN, RN · Doula certificada y educadora perinatal · Placenta Vida LLC, Gurabo, PR<br>Curso educativo: no sustituye la atención de tu proveedor de salud.</footer>
+<div class="fixbar" id="fixbar"><span><b>$50</b> separa tu fecha ♡</span><a class="btn o boom" href="#fechas">Ver fechas</a></div>
+<canvas id="cf" aria-hidden="true"></canvas>
+
+
+<style>
+/* ===== Estilo delicado: letras finas, líneas delgadas, sombras suaves ===== */
+body{font-weight:400;font-size:17px;letter-spacing:.005em}
+h1,h2,h3{font-weight:500;letter-spacing:-.005em}
+h2{font-size:clamp(38px,8vw,64px)}
+.hero h1{font-size:clamp(46px,11vw,88px);font-weight:500}
+.hand{font-family:"Dancing Script",cursive!important;font-weight:400!important;color:var(--mag);letter-spacing:0}
+h2 .hand{font-size:1.05em}
+.hero .sub{font-size:clamp(32px,7vw,46px);transform:none}
+.stack .pol .cap,.fp .f .t,.fp .b b,.th .pol .cap,.num small,.scale,.tip b,.qq,.tabs button,.page .tail,.liz .pol .cap,.wall .cap,dialog p,.washi div,.sc .left,.faqs summary,.fin .tapme,.note,.qb .btn{font-style:italic;font-weight:500!important}
+.qq{font-size:clamp(24px,5vw,30px)!important;line-height:1.25!important}
+.btn{border-width:1.5px;font:500 16px Nunito,sans-serif;letter-spacing:.03em;min-height:50px}
+.btn:hover{transform:translateY(-2px)}.btn.m{box-shadow:0 8px 20px -10px #87355a80}.btn.o{background:var(--w);border-color:var(--mag);color:var(--mag)}
+header.top{border-bottom:1px solid var(--line)}
+.dd{fill:none!important;stroke:currentColor!important;stroke-width:1!important}
+.dd.tw{animation-duration:3.6s}.dd.fl{animation-duration:7s}.dd.sp{animation-duration:16s}
+.pol{box-shadow:0 10px 26px -14px #5e244040;padding:8px 8px 40px}
+.tape{height:18px;width:62px;margin-left:-31px;top:-9px;background:var(--chicle)!important;opacity:.55;transform:rotate(-3deg)}
+.stack .pol:nth-of-type(1){transform:rotate(-4deg)}.stack .pol:nth-of-type(2){transform:rotate(3deg)}.stack .pol:nth-of-type(3){transform:rotate(-1deg)}
+.note{background:var(--w);border:1px solid var(--line);transform:none;box-shadow:none;font-size:20px;color:var(--plum);border-radius:2px}
+.washi,.washi.y{background:var(--w);transform:none;margin:0;border-block:1px solid var(--line);color:var(--mag)}
+.washi div{font-size:22px;padding:12px 0}
+.fp:nth-child(odd) .in{rotate:-1deg}.fp:nth-child(even) .in{rotate:1deg}
+.fp .b{background:var(--rosa);border:1px solid var(--line)}
+.fp .hint{background:var(--w);color:var(--mag);border:1px solid var(--mag);font:italic 500 14px "Dancing Script",cursive;rotate:4deg}
+.num{font-weight:400}.num small{font-size:24px}
+.tip{rotate:0deg!important;box-shadow:none;border:1px solid var(--line)}.tip:nth-child(2){background:var(--w)!important}
+.tip b{font-size:21px}
+.sticky{background:var(--w);border:1px solid var(--line);rotate:0deg;box-shadow:0 14px 34px -20px #5e244055}
+.dots svg{color:var(--chicle)}.dots svg.on{color:var(--mag)}
+.tabs button{border-width:1px;background:var(--w)!important;font-size:19px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--rosa)!important;color:var(--mag);transform:translateY(-4px)}
+.page{border-width:1px;border-color:var(--line)}
+.page .pol{rotate:-2deg}
+.page li,.checks li{border-bottom:1px solid var(--line)}
+.liz .pol{rotate:-2deg}.liz .pol .cap{font-family:"Dancing Script",cursive;font-style:normal!important;font-weight:400!important;font-size:26px}
+.wall figure:nth-child(3n+1) button{rotate:-1.5deg}.wall figure:nth-child(3n+2) button{rotate:1deg}.wall figure:nth-child(3n) button{rotate:-.5deg}
+.wall button:hover{transform:scale(1.03)}
+.wall .cap{font-size:16px}
+.tk{background:var(--rosa);rotate:0deg;box-shadow:none;border:1px solid var(--line)}
+.tk .p{font-weight:400}.tk .row{border-bottom:1px solid var(--w)}
+.checks li.bono{background:var(--rosa);rotate:0deg;border:1px solid var(--line)}
+.sc{rotate:0deg!important;box-shadow:0 10px 26px -18px #5e244055;border:1px solid var(--line)}
+form.book{box-shadow:0 14px 34px -22px #5e244066;border:1px solid var(--line)}
+input[type=text],input[type=email],input[type=tel]{border-width:1px;font-family:Nunito,sans-serif}
+.status.warn{background:var(--rosa)}
+.faqs details,.faqs details:nth-child(3n+2),.faqs details:nth-child(3n){background:var(--w);rotate:0deg;box-shadow:none;border:1px solid var(--line)}
+.faqs details[open]{border-color:var(--chicle)}.faqs summary::after{font-weight:300}
+.fin{background:var(--rosa)}
+.fixbar{background:var(--w);color:var(--plum);border:1px solid var(--line);box-shadow:0 10px 30px -12px #5e244055}
+.fixbar .btn.o{background:var(--mag);color:#fff;border-color:var(--mag)}
+.prevbar{background:var(--rosa)}
+/* ===== Versión de lanzamiento: lujo sobrio, sin elementos infantiles ===== */
+.tape{display:none!important}
+.pol{padding:10px 10px 46px;box-shadow:0 18px 40px -24px #5e244066}
+.stack .pol:nth-of-type(1){transform:rotate(-2deg)}.stack .pol:nth-of-type(2){transform:rotate(2deg)}.stack .pol:nth-of-type(3){transform:rotate(0)}
+.fp .in,.fp:nth-child(odd) .in,.fp:nth-child(even) .in,.page .pol,.liz .pol,.wall figure button,.th .pol,.sticky,.tk,.sc,.note,.tip{rotate:0deg!important}
+.fp .hint{rotate:0deg;font-size:13px;letter-spacing:.08em;background:#fff;border-color:#d99a10;color:#d99a10}
+.fp .b{background:#fff;outline:1px solid #f5d48a;outline-offset:-7px}
+.fp .b b{font-family:"Dancing Script",cursive;font-size:clamp(20px,4.6vw,26px);color:var(--mag)}
+.washi div{font-size:20px;letter-spacing:.02em;gap:0;color:var(--plum)}
+.washi span{padding:0 18px}
+.hero .sub{color:var(--mag)}
+.stack .pol .cap,.wall .cap,.th .pol .cap{font-size:17px;color:var(--soft)}
+.qb .btn:not(.m){color:var(--plum)}
+.wall button:hover{transform:none}
+.btn:hover{transform:none;opacity:.92}
+.prevbar{display:none!important}
+.hand{color:#c84a78!important}
+
+/* ===== Mezcla de opciones: fondo blanco, colores del logo, letras gruesas + a mano ===== */
+body{background:#fff;font-family:Nunito,system-ui,sans-serif}
+.rosa,.fin{background:#fff!important}
+.band+.band{border-top:1px solid #f5d48a}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:0}
+.hand{font-family:"Dancing Script",cursive!important;font-weight:700!important;font-size:1.08em;color:#e6628f!important;letter-spacing:0}
+.hero .sub{color:#e6628f}
+.btn{font:700 16px Rubik,sans-serif!important;letter-spacing:.02em}
+.eyebrow{font:700 12.5px Rubik,sans-serif;letter-spacing:.22em;color:#e0960a}
+.tk .p,.num,.qr{font-family:Rubik,sans-serif!important;font-weight:900!important;letter-spacing:-.02em}
+.tk .p{font-size:84px;color:#87355a}.num{color:#87355a}
+.tk,.sticky,.note,.tip,.fp .b,.checks li.bono,.sum,.status.warn{background:#fbe8ed!important}
+.stack .pol .cap,.wall .cap,.fp .f .t,.th .pol .cap,.wavebox .cap,.scale,.tip b,.tabs button,.faqs summary,.note,.qq,.washi div,.sc .left,.liz .pol .cap,dialog p{font-style:normal!important}
+.faqs summary{font:700 23px "Dancing Script",cursive}
+.tabs button{font:700 20px "Dancing Script",cursive!important}
+.tabs button[aria-selected=true]{background:#fbe8ed!important;color:#87355a}
+.sc .d{font-family:Rubik,sans-serif;font-weight:800;font-size:22px;color:#87355a}
+.tph{width:min(80%,240px);justify-self:center;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;outline:2px solid #fdaa00;outline-offset:6px}
+.tph img,.tph video{width:100%;height:100%;object-fit:cover;display:block}
+.washi,.washi.y{background:#87355a!important;color:#fff!important;border:0!important}
+.washi div{color:#fff!important;font-family:"Dancing Script",cursive}
+.fixbar{background:#87355a;color:#fff}.fixbar .btn.o{background:#fdaa00!important;color:#5e2440!important;border-color:#fdaa00!important}
+
+
+.wall{display:grid!important;grid-auto-flow:column;grid-auto-columns:min(68vw,270px);grid-template-columns:none!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px!important;padding:14px 4px 22px;max-width:none!important}
+.wall figure{scroll-snap-align:start;grid-column:auto!important;width:auto!important}
+.wall img,.wall video{aspect-ratio:4/5!important}
+.gnav2{display:flex;gap:10px;margin:6px 0 0}.gnav2 button{width:48px;height:48px;border-radius:50%;border:1.5px solid #d99a10;background:#fff;color:#87355a;font-size:20px;cursor:pointer}
+.promise{list-style:none;padding:0;margin:0 0 1.2em;display:grid;gap:8px}.promise li{display:flex;gap:12px;align-items:flex-start}
+
+</style>
+<style>
+/* ===== Toque de lujo: detalles dorados finos, ornamentos y más aire ===== */
+:root{--gold:#d99a10;--gold2:#f5d48a}
+.band{padding-block:clamp(64px,10vw,130px)}
+.eyebrow{display:block;font:500 12.5px Nunito,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.orn{display:flex;align-items:center;gap:12px;width:min(220px,60%);margin:0 0 18px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--gold2)}
+.orn svg{width:20px;height:19px;flex:none}
+.fin .orn,.fin .eyebrow{margin-inline:auto}.fin .orn{justify-content:center}
+header.top{border-bottom:1px solid var(--gold2)}
+.btn{letter-spacing:.06em}
+.btn.m{box-shadow:inset 0 0 0 3px var(--mag),inset 0 0 0 4px var(--gold2),0 10px 24px -12px #87355a90}
+.btn:not(.m){border-color:var(--gold);color:var(--plum)}
+.pol{outline:1px solid var(--gold2);outline-offset:-5px}
+.tape{opacity:.4}
+.note,.tip,.sticky,.page,.tk,.sc,form.book,.faqs details,.checks li.bono{border-color:var(--gold2)!important}
+.note{position:relative}.note::after{content:"";position:absolute;inset:5px;border:1px solid var(--gold2);pointer-events:none}
+.tk::after,.sticky::after{content:"";position:absolute;inset:7px;border:1px solid var(--gold2);pointer-events:none}
+.washi,.washi.y{border-block:1px solid var(--gold2)}
+.tabs button{border-color:var(--gold2)}
+.page li,.checks li{border-bottom-color:#f8e4b8}
+.liz .pol .cap{color:var(--gold)}
+.fixbar{border:1px solid var(--gold2)}
+.num{color:var(--mag)}
+input[type=range]{accent-color:#d99a10}
+footer{border-top:1px solid var(--gold2)}
+.btn{white-space:nowrap}.fixbar .btn{padding:0 18px;letter-spacing:.03em}.fixbar span{font-size:15px}
+</style>
+<script>
+{
+/* ===================== CONFIGURACIÓN CENTRAL (ver guía) ===================== */
+const CONFIG = {
+  preview: false,               // false = versión pública (oculta pendientes y la fecha de ejemplo)
+  deposit: 50, grupal: 197, privada: 279, travelFee: 50,
+  whatsapp: "17879053889",
+  checkoutUrl: "",             // enlace de pago del depósito; vacío = reserva por WhatsApp
+  sede: "Placenta Vida, Gurabo",
+  sessions: [   // cupos: null = "Cupos limitados"; 0 = "Sesión llena"
+    { id:"ene-17", fecha:"Domingo 17 de enero de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Placenta Vida, Gurabo", cupos:null },
+    { id:"feb-06", fecha:"Sábado 6 de febrero de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Placenta Vida, Gurabo", cupos:null },
+    { id:"mar-07", fecha:"Domingo 7 de marzo de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Placenta Vida, Gurabo", cupos:null },
+    { id:"abr-04", fecha:"Domingo 4 de abril de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Placenta Vida, Gurabo", cupos:null },
+    { id:"may-01", fecha:"Sábado 1 de mayo de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Placenta Vida, Gurabo", cupos:null },
+    { id:"jun-06", fecha:"Domingo 6 de junio de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Placenta Vida, Gurabo", cupos:null },
+    // { id:"ene-17", fecha:"Sábado 17 de enero de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Gurabo, PR", cupos:6 },
+  ]
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (CONFIG.preview) document.body.classList.add("preview");
+const wa = m => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(m);
+const DIF = [["Lo practicas con tu cuerpo", "Posiciones, respiración, bola y rebozo. Cuando llegue el parto, tu cuerpo ya lo ensayó."], ["Tu acompañante sale con un rol", "Practica contrapresión, contrapeso y masaje, aprende qué decir y cómo defender tu plan de parto."], ["Te lo enseña quien está en la sala de parto", "Una enfermera MSN y doula con 15 años acompañando partos en Puerto Rico."], ["Ves partos de mujeres puertorriqueñas", "Videos de clientas en su proceso, para que sepas cómo se ve y se siente."], ["Te preparas antes de llegar", "Recibes la clase grabada de contracciones antes, más la guía de plan de parto y de preguntas para tu proveedor."], ["Parto, lactancia y primeros días", "Llegas con el parto, la lactancia y los primeros días preparados, no con medio camino."]];
+document.getElementById("dif").innerHTML = DIF.map(d => `<div><b>${d[0]}</b>${d[1]}</div>`).join("");
+const privMsg = wa("Hola Liz, quiero mi clase privada del Curso Intensivo de Parto. ¿Cómo te envío los $50 para coordinar mi fecha?");
+document.querySelectorAll("#privBtn,.wa2").forEach(a => { a.href = privMsg; a.target = "_blank"; a.rel = "noopener"; });
+$$(".wa").forEach(a => { a.href = wa("Hola Liz, tengo una pregunta sobre el Curso Intensivo de Parto."); a.target = "_blank"; a.rel = "noopener"; });
+const ico = (id, color, size) => `<svg class="hx" style="width:12px;height:12px;margin:0" aria-hidden="true"><use href="#dia"/></svg>`;
+const HX = '';
+const SHAPES = ["heart", "star", "flower", "spark"], DCOL = ["#f0c0cc", "#fdaa00", "#87355a", "#ffffff", "#f0c0cc"];
+
+/* Garabatos: corazones, estrellas, flores y destellos en los bordes */
+$$("[data-dd]").slice(0, 0).forEach(sec => {
+  const n = +sec.dataset.dd, narrow = innerWidth < 700;
+  for (let i = 0; i < n; i++) {
+    const s = SHAPES[i % 4], sz = (narrow ? 16 : 20) + Math.random() * (narrow ? 14 : 26), left = Math.random() * 94, top = narrow ? (i % 2 ? 92 + Math.random() * 5 : 1 + Math.random() * 4) : (i % 2 ? (Math.random() < .5 ? Math.random() * 6 : 90 + Math.random() * 7) : Math.random() * 94), lft = narrow ? left : (i % 2 ? left : (Math.random() < .5 ? Math.random() * 6 : 90 + Math.random() * 6));
+    const anim = s === "spark" || s === "star" ? "tw" : s === "flower" ? "sp" : "fl";
+    const col = ["#87355a", "#fdaa00", "#e6628f"][i % 3];
+    if (i % 3 !== 2) { sec.insertAdjacentHTML("afterbegin", `<svg class="hxf" style="left:${lft}%;top:${top}%;width:${sz}px;height:${sz}px;animation-delay:-${(Math.random() * 6).toFixed(1)}s" aria-hidden="true"><use href="#hb"/></svg>`); continue; }
+    sec.insertAdjacentHTML("afterbegin", `<svg class="dd tw" style="left:${lft}%;top:${top}%;width:${sz}px;height:${sz}px;color:${col};animation-delay:-${(Math.random() * 5).toFixed(1)}s" aria-hidden="true"><use href="#${s}"/></svg>`);
+  }
+});
+
+/* Lluvia de corazones, flores y estrellas */
+const cv = $("#cf"), cx = cv.getContext("2d"); let parts = [], raf = 0;
+const fit = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }; fit(); addEventListener("resize", fit);
+const P = {
+  heart: (c, s) => { c.beginPath(); c.moveTo(0, s * .35); c.bezierCurveTo(-s, -s * .3, -s * .45, -s, 0, -s * .45); c.bezierCurveTo(s * .45, -s, s, -s * .3, 0, s * .35); c.fill(); c.stroke(); },
+  star: (c, s) => { c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? s * .45 : s, a = i * Math.PI / 5 - Math.PI / 2; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fill(); c.stroke(); },
+  flower: (c, s) => { for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5; c.beginPath(); c.arc(Math.cos(a) * s * .5, Math.sin(a) * s * .5, s * .42, 0, 7); c.fill(); c.stroke(); } c.fillStyle = "#fdaa00"; c.beginPath(); c.arc(0, 0, s * .32, 0, 7); c.fill(); }
+};
+const loop = () => {
+  cx.clearRect(0, 0, cv.width, cv.height); parts = parts.filter(p => p.l > 0);
+  for (const p of parts) {
+    p.x += p.vx; p.y += p.vy; p.vy += .12 * devicePixelRatio; p.vx *= .98; p.l--; p.r += p.vr;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = Math.min(1, p.l / 25);
+    cx.fillStyle = p.c; cx.strokeStyle = "#87355a"; cx.lineWidth = .8 * devicePixelRatio; P[p.k](cx, p.s); cx.restore();
+  }
+  raf = parts.length ? requestAnimationFrame(loop) : 0;
+};
+const boom = (x, y, n) => {
+  return; const d = devicePixelRatio;
+  for (let i = 0; i < Math.round((n || 46) * .45); i++) { const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 5; parts.push({ x: x * d, y: y * d, vx: Math.cos(a) * v * d, vy: (Math.sin(a) * v - 7) * d, s: (4 + Math.random() * 5) * d, k: i % 4 === 3 ? "star" : "heart", c: i % 4 === 3 ? "#fdaa00" : ["#f0c0cc", "#f9dfe5", "#ffffff"][i % 3], l: 90 + Math.random() * 50, r: Math.random() * 3, vr: (Math.random() - .5) * .2 }); }
+  if (!raf) raf = requestAnimationFrame(loop);
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest(".boom");
+  if (b) { const r = b.getBoundingClientRect(); boom(r.left + r.width / 2, r.top + r.height / 2); return; }
+  if (e.target.closest("#final") && !e.target.closest("a,button")) boom(e.clientX, e.clientY, 22);
+});
+
+/* Aparecer al bajar */
+const rvo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rvo.unobserve(e.target); } }), { threshold: .12 });
+$$(".rv").forEach(el => rvo.observe(el));
+
+/* Hero: polaroids que se traen al frente */
+const pols = $$("#stack .pol");
+pols.forEach(p => p.addEventListener("click", () => { const was = p.classList.contains("top"); pols.forEach(x => x.classList.remove("top")); if (!was) { p.classList.add("top"); const r = p.getBoundingClientRect(); boom(r.left + r.width / 2, r.top + 20, 14); } }));
+const hv = $$("#stack video"); let hp = false;
+const setH = () => { $("#hpp").textContent = hp ? "▶" : "❚❚"; $("#hpp").setAttribute("aria-label", hp ? "Reproducir videos" : "Pausar videos"); };
+$("#hpp").addEventListener("click", e => { e.stopPropagation(); hp = !hp; hv.forEach(v => hp ? v.pause() : v.play().catch(() => {})); setH(); }); setH();
+
+/* Cintas washi */
+const tape = (id, arr) => { const h = arr.map(x => `<span>${esc(x)}</span><svg style="width:10px;height:10px;align-self:center" aria-hidden="true"><use href="#dia"/></svg>`).join(""); $(id).innerHTML = h + h; };
+tape("#w1", ["respiración", "contrapresión", "rebozo", "bola", "agarre", "piel a piel", "calor y frío", "contrapeso"]);
+tape("#w2", ["teoría + práctica", "certificado digital", "merienda + agua", "clase grabada de regalo", "Gurabo, PR"]);
+
+/* Polaroids que se voltean */
+const FL = [
+  { t: "Empezaron las contracciones", v: "contrapresion", b: "Aprendes a reconocer el inicio del trabajo de parto, cuándo quedarte en casa y cuándo salir. Y qué hace tu acompañante en cada contracción." },
+  { t: "Rompí fuente", v: "sentadilla-rebozo", b: "Qué hacer si rompes fuente y cuándo ir al hospital. Hay un plan, y lo practicamos con calma." },
+  { t: "Ya no puedo más", v: "rebozo", b: "Rebozo, bola, calor y frío. El miedo y la tensión aumentan el dolor… y aquí aprendes a romper ese ciclo." },
+  { t: "Mi bebé no se pega", v: "lactancia", b: "Posiciones y agarre practicados con muñeco, para que sepas qué mirar desde la primera toma." }
+];
+$("#flips").innerHTML = FL.map((f, k) => `<button class="fp" aria-pressed="false" aria-label="${esc(f.t)}: toca para voltear"><span class="hint">ver más</span><div class="in"><div class="f pol"><span class="tape" style="background:${k % 2 ? "var(--chicle)" : "var(--oro)"}"></span><video src="media/${f.v}.mp4" poster="media/${f.v}.jpg" muted autoplay loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video><div class="t">${esc(f.t)}</div></div><div class="b"><b>${esc(f.t)} ♡</b><span>${esc(f.b)}</span></div></div></button>`).join("");
+$("#flips").addEventListener("click", e => { const b = e.target.closest(".fp"); if (!b) return; const on = b.classList.toggle("on"); b.setAttribute("aria-pressed", on); b.querySelector(".hint").style.display = "none"; if (on) { const r = b.getBoundingClientRect(); boom(r.left + r.width / 2, r.top + r.height / 2, 16); } });
+
+/* Termómetro */
+const TH = [
+  { max: 3, p: "empieza la contracción", c: "balanceo en pareja ♡", t: "Sigue en lo tuyo: muévete, balancéate y respira lento por la nariz.", a: "Baila con ella, ofrécele agua y anota cada cuánto vienen." },
+  { max: 6, p: "sube la intensidad", c: "contrapresión ♡", t: "Suelta la mandíbula y los hombros. Exhala largo, más largo que la inhalación.", a: "Contrapresión firme en la parte baja de la espalda. Pregunta: ¿más fuerte o más suave?" },
+  { max: 8, p: "el pico", c: "sentadilla con rebozo ♡", t: "Cambia de posición: sentadilla con rebozo o la bola. Sonido bajito: «ahhh».", a: "Sostén su peso con el rebozo y respira a su ritmo. Dile: «Lo estás haciendo»." },
+  { max: 10, p: "¡ya no puedo más!", c: "rebozo en cuatro puntos ♡", t: "Descansa entre contracciones. Cuatro puntos, rebozo, calor o frío.", a: "Protege el espacio: luz baja, voz suave. Recuérdale al equipo su plan de parto." }
+];
+const tR = $("#tR"), wave = $("#wave");
+const WX = t => 20 + t * 280, WY = t => 250 - 200 * Math.exp(-Math.pow((t - .5) / .19, 2));
+let wpath = ""; for (let k = 0; k <= 100; k++) { const t = k / 100; wpath += (k ? "L" : "M") + WX(t).toFixed(1) + " " + WY(t).toFixed(1); }
+const thermo = () => {
+  const n = +tR.value, k = TH.findIndex(x => n <= x.max), o = TH[k], t = .08 + (n - 1) / 9 * .42;
+  $("#tN").textContent = n; $("#tP").textContent = o.p; $("#tT").textContent = o.t; $("#tA").textContent = o.a; $("#tC").textContent = o.c;
+  let fill = "M" + WX(0) + " 250"; for (let q = 0; q <= 100; q++) { const u = q / 100 * t; fill += "L" + WX(u).toFixed(1) + " " + WY(u).toFixed(1); } fill += "L" + WX(t).toFixed(1) + " 250Z";
+  const hx = WX(t), hy = WY(t);
+  wave.innerHTML = `<line x1="20" y1="250" x2="300" y2="250" stroke="#f5d48a" stroke-width="1"/>${[0, 1, 2, 3].map(g => `<line x1="20" y1="${250 - g * 60}" x2="300" y2="${250 - g * 60}" stroke="#f8e4b8" stroke-width="1" stroke-dasharray="2 5"/>`).join("")}<path d="${fill}" fill="#f9dfe5"/><path d="${wpath}" fill="none" stroke="#d99a10" stroke-width="1.6"/><path d="${wpath}" fill="none" stroke="#87355a" stroke-width="2.4" stroke-dasharray="${(t * 420).toFixed(0)} 999" stroke-linecap="round"/><line x1="${hx}" y1="${hy}" x2="${hx}" y2="250" stroke="#87355a" stroke-width="1" stroke-dasharray="3 4"/><circle cx="${hx}" cy="${hy}" r="9" fill="#fff" stroke="#d99a10" stroke-width="1.2"/><circle cx="${hx}" cy="${hy}" r="4.5" fill="#87355a"/><text x="20" y="276" font-family=""Dancing Script",cursive" font-style="italic" font-size="16" fill="#7a4a60">empieza</text><text x="160" y="40" text-anchor="middle" font-family=""Dancing Script",cursive" font-style="italic" font-size="16" fill="#7a4a60">el pico</text><text x="300" y="276" text-anchor="end" font-family=""Dancing Script",cursive" font-style="italic" font-size="16" fill="#7a4a60">descanso</text>`;
+};
+tR.addEventListener("input", thermo); thermo();
+
+/* Quiz */
+const QZ = ["¿Sabe dónde y cómo presionar tu espalda en una contracción?", "¿Sabe qué decirte (y qué NO decirte) cuando ya no puedas más?", "¿Conoce tu plan de parto y lo defendería con respeto y firmeza?", "¿Sabe cuándo es momento de salir para el hospital?", "¿Sabe cómo ayudarte con el agarre en la primera toma?"];
+const qc = $("#qcard"); let qi = 0, qs = 0;
+const quiz = () => {
+  if (qi < QZ.length) {
+    qc.innerHTML = `<span class="tape"></span><div class="dots">${QZ.map((_, k) => `<i style="display:block;flex:1;height:2px;background:${k < qi ? "#87355a" : "#f5d48a"}"></i>`).join("")}</div><span style="font-weight:700">Pregunta ${qi + 1} de ${QZ.length}</span><div class="qq">${esc(QZ[qi])}</div><div class="qb"><button class="btn m" data-a="1">¡Sí!</button><button class="btn" data-a="0">Ni idea</button></div>`;
+  } else {
+    const msg = qs === 5 ? "¡Tienen mucho adelantado! En el curso lo practican con las manos y lo afinan juntos." : qs >= 3 ? "Van bien, pero hay huequitos importantes. Justo eso practicamos." : "Tranquilos, para eso existe este curso. Tu acompañante sale preparado para apoyarte.";
+    qc.innerHTML = `<span class="tape"></span><span class="hand" style="font-size:22px">resultado ♡</span><div class="qr">${qs}/5</div><div class="qq" style="font-size:22px">${esc(msg)}</div><div class="qb"><a class="btn m boom" href="#fechas">Traer a mi acompañante</a><button class="btn" data-r="1">Repetir</button></div>`;
+    const r = qc.getBoundingClientRect(); boom(r.left + r.width / 2, r.top + 80);
+  }
+};
+qc.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.r) { qi = 0; qs = 0; } else if (b.dataset.a) { qs += +b.dataset.a; qi++; } else return; quiz(); });
+quiz();
+
+/* Cuaderno del temario */
+const ART = {
+  reloj: `<circle cx="60" cy="62" r="34"/><circle cx="60" cy="62" r="28" stroke="#f5d48a"/><path d="M60 42v20l13 8"/><path d="M52 22h16M60 22v6"/>`,
+  bola: `<circle cx="60" cy="64" r="32"/><path d="M30 56c14 8 46 8 60 0M34 78c12 6 40 6 52 0" stroke="#f5d48a"/><path d="M60 32c-8 12-8 52 0 64"/><path d="M94 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d99a10" stroke="none"/>`,
+  ola: `<path d="M16 80c10 0 14-10 22-10s12 10 22 10 14-34 22-34 12 34 22 34"/><path d="M16 94c12 0 18-6 30-6s18 6 30 6 18-6 28-6" stroke="#f5d48a"/>`,
+  pareja: `<path d="M46 86C30 76 20 66 20 54c0-8 6-14 13-14 5 0 9 3 13 7 4-4 8-7 13-7 7 0 13 6 13 14 0 12-10 22-26 32z"/><path d="M74 94C60 85 52 77 52 67c0-7 5-12 11-12 4 0 8 2 11 6 3-4 7-6 11-6 6 0 11 5 11 12 0 10-8 18-22 27z" stroke="#d99a10"/>`,
+  voz: `<path d="M22 30h76a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H54l-18 14v-14H22a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8z"/><path d="M60 70c-9-6-14-11-14-17 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 11-14 17z" stroke="#d99a10"/>`,
+  gota: `<path d="M60 20c14 20 26 34 26 50a26 26 0 0 1-52 0c0-16 12-30 26-50z"/><path d="M48 70a12 12 0 0 0 12 12" stroke="#f5d48a"/><path d="M88 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d99a10" stroke="none"/>`,
+  plato: `<path d="M24 64h72a36 36 0 0 1-72 0z"/><path d="M60 56c-6-10-2-22 8-26 0 10-2 18-8 26z" stroke="#d99a10"/><path d="M60 56c4-8 10-12 18-12" stroke="#d99a10"/><path d="M30 64c4 18 18 28 30 28" stroke="#f5d48a"/>`
+};
+const MODS = [
+  { art: "reloj", ph: "t-v-parto", i: "spark", c: "#fdaa00", t: "Aprenderás", li: ["Cómo reconocer el inicio del trabajo de parto", "Qué hacer si rompes fuente y cuándo ir al hospital", "Cuándo quedarte en casa y cuándo salir", "Cómo saber si tu parto está avanzando", "Qué esperar en cada etapa para sentirte tranquila"] },
+  { art: "bola", ph: "t-p-agua", i: "spark", c: "#fdaa00", t: "Tu cuerpo", li: ["Movimientos para abrir la pelvis", "Posiciones que alivian las contracciones", "Técnicas de respiración efectivas", "Estrategias para conservar energía", "Qué hacer en momentos intensos", "Opciones farmacológicas y naturales", "Bola, calor, frío, masajes y aromaterapia"] },
+  { art: "ola", ph: "t-v-aros", i: "star", c: "#f0c0cc", t: "Manejo del dolor", li: ["Reconocer los tipos de dolor durante el parto y qué significan", "Respirar", "Relajar mandíbula, hombros y pelvis para no bloquear el progreso", "Usar el movimiento como aliado", "Aplicar presión, calor, frío y técnicas específicas", "Entrar en concentración para transitar cada contracción", "Evitar el desgaste físico y emocional innecesario", "Saber qué hacer cuando sientes que ya no puedes más", "Cómo el miedo y la tensión aumentan el dolor… y cómo romper ese ciclo"] },
+  { art: "pareja", ph: "t-v-acomp", i: "heart", c: "#f0c0cc", t: "Tu acompañante", li: ["Técnicas de masaje y presión que alivian", "Cómo ayudarte a moverte y cambiar de posición", "Cómo sostenerte física y emocionalmente", "Qué decir… y qué evitar decir", "Técnicas de respiración en equipo", "Uso del contrapeso", "Cómo reconocer cuándo necesitas apoyo diferente"], tail: "Un acompañante preparado no solo apoya… también te protege ♡" },
+  { art: "voz", ph: "t-p-familia", i: "heart", c: "#87355a", t: "Abogar por ti", li: ["Defender tus deseos y tu plan de parto", "Hacer preguntas cuando algo no esté claro", "Asegurarse de que entiendas lo que está pasando antes de decidir", "Recordarle al equipo médico tus preferencias con respeto y firmeza", "Ser tu voz cuando estés concentrada en tu proceso", "Proteger tu espacio, tu ritmo y tu tranquilidad"] },
+  { art: "gota", ph: "t-p-piel", i: "flower", c: "#f0c0cc", t: "Posparto", li: ["Lactancia posparto y agarre", "Extracción manual y suplementación", "Primeras horas con tu bebé", "Contacto piel a piel", "Nacimiento de la placenta", "Emergencias", "Intervenciones con tu recién nacido", "Qué es normal y cuándo buscar ayuda", "Cómo cuidarte en esta etapa"] },
+  { art: "plato", ph: "t-p-pareja", i: "flower", c: "#fdaa00", t: "Alimentación", li: ["Qué comer durante el trabajo de parto", "Qué llevar al hospital", "Cómo mantenerte hidratada", "Alimentos que favorecen tu recuperación", "Cómo tu entorno puede apoyarte"], tail: "Recibes una guía práctica de alimentación ♡" }
+];
+const TABC = ["#fdaa00", "#f0c0cc", "#ffffff", "#fdaa00", "#f0c0cc", "#ffffff", "#fdaa00"];
+const tabs = $("#tabs"), page = $("#page");
+tabs.innerHTML = MODS.map((m, k) => `<button role="tab" aria-selected="${k === 0}" style="background:${TABC[k]}">${esc(m.t)}</button>`).join("");
+const showMod = k => {
+  const m = MODS[k];
+  [...tabs.children].forEach((b, j) => b.setAttribute("aria-selected", j === k));
+  page.innerHTML = `<div class="tph">${m.ph.startsWith("t-v-") ? `<video src="media/${m.ph}.mp4" poster="media/${m.ph}.jpg" muted loop playsinline ${rm ? "controls" : "autoplay"} aria-label="Experiencia de parto de una clienta de Placenta Vida"></video>` : `<img src="media/${m.ph}.jpg" alt="Experiencia de parto de una clienta de Placenta Vida" loading="lazy">`}</div><div><h3>${esc(m.t)}</h3><ul>${m.li.map(x => `<li>${ico(m.i, m.c)}${esc(x)}</li>`).join("")}</ul>${m.tail ? `<p class="tail">${esc(m.tail)}</p>` : ""}</div>`;
+};
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showMod([...tabs.children].indexOf(b)); });
+tabs.addEventListener("keydown", e => { const bs = [...tabs.children], i = bs.indexOf(document.activeElement); if (i < 0) return; const n = e.key === "ArrowRight" ? (i + 1) % bs.length : e.key === "ArrowLeft" ? (i - 1 + bs.length) % bs.length : -1; if (n >= 0) { bs[n].focus(); showMod(n); } });
+showMod(0);
+
+/* Incluye */
+const INC = ["Bono de regalo: clase grabada de 2 horas de contracciones, que recibes antes de la clase presencial", "Certificado digital", "Merienda + agua", "Teoría + práctica", "Herramientas para el manejo del dolor", "Plantillas para practicar todo lo aprendido", "Material, lecturas y enlaces educativos basados en evidencia", "Guía de preguntas para tu proveedor", "Guía de Plan de Parto", "Ejercicios que favorecen el progreso del parto", "Entrenamiento práctico para el acompañante", "Videos de mujeres puertorriqueñas en sus procesos de parto"];
+$("#checks").innerHTML = INC.map((x, k) => `<li class="${k === 0 ? "bono" : ""}">${ico(["heart", "star", "flower"][k % 3], ["#f0c0cc", "#fdaa00", "#87355a"][k % 3], 24)}${esc(x)}</li>`).join("");
+
+/* Galería */
+const GAL = [
+  { i: "g-agua", c: "Parto en agua" },
+  { i: "g-aros", c: "Pujando con los anillos en camilla" },
+  { v: "sentadilla-apoyo", c: "Sentadilla con su acompañante para ayudar al descenso" },
+  { i: "g-rebozo-pareja", c: "Trabajando con rebozo para encajar a su bebé" },
+  { i: "g-sentadilla", c: "Usando el rebozo para manejar la contracción" },
+  { i: "g-manos", c: "Su pareja acompañándola en cada contracción" },
+  { i: "g-abrazo", c: "Sostén emocional en el momento intenso" },
+  { v: "lado", c: "Posturas para encajar a bebé" },
+  { i: "rebozo-cadera", c: "Ejercicios de cadera para encajar a su bebé" },
+  { v: "g-v-nacio", c: "¡Lo logró! Llorando de alegría con su bebé" },
+  { i: "g-bolsa", c: "Nació en su bolsa" },
+  { i: "g-piel", c: "Piel con piel, recién nacido" },
+  { i: "g-pareja-beso", c: "Lo lograron juntos" },
+  { i: "g-cordon", c: "Papá cortando el cordón" },
+  { i: "g-casa", c: "Parto en casa: papá conociendo a su bebé" },
+  { i: "g-casa-parida", c: "Recién parida, cuidada en su casa" },
+  { i: "g-paz", c: "¡Lo logramos!" },
+  { i: "g-mama-bebe", c: "Primeras horas juntos" },
+  { i: "g-beso", c: "El primer beso" },
+  { i: "g-placenta-flores", c: "La placenta, el primer hogar de su bebé" },
+  { i: "g-liz-bebe", c: "Liz con un recién nacido" }
+];
+$("#wall").innerHTML = GAL.map((g, k) => `<figure class="rv"><button class="pol" data-g="${k}" aria-label="Ver en grande: ${esc(g.c)}"><span class="tape" style="background:${k % 2 ? "var(--chicle)" : "var(--oro)"};width:54px;margin-left:-27px"></span>${g.v ? `<video class="lz" data-src="media/${g.v}.mp4" poster="media/${g.v}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>` : `<img src="media/${g.i}.jpg" alt="${esc(g.c)}" loading="lazy">`}<span class="cap">${esc(g.c)}</span></button></figure>`).join("");
+$$("#wall .rv").forEach(el => rvo.observe(el));
+const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src) { v.src = v.dataset.src; v.load(); } v.play().catch(() => {}); } else v.pause(); }), { rootMargin: "80px" });
+$$("video.lz").forEach(v => io.observe(v));
+const kick = () => $$("video").forEach(v => { if (v.paused && v.src && !hp) { const r = v.getBoundingClientRect(); if (r.bottom > -100 && r.top < innerHeight + 100) { v.muted = true; v.play().catch(() => {}); } } });
+["touchstart", "touchend", "scroll", "click"].forEach(t => addEventListener(t, kick, { passive: true }));
+const fio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting ? (v.muted = true, v.play().catch(() => {})) : v.pause(); }), { rootMargin: "100px" });
+$$("#flips video").forEach(v => fio.observe(v));
+const lb = $("#lb"), lbB = $("#lbB"); let lastB = null;
+const wstep = d => { const f = $("#wall figure"); $("#wall").scrollBy({ left: d * (f.offsetWidth + 18), behavior: rm ? "auto" : "smooth" }); };
+$("#wPrev").onclick = () => wstep(-1); $("#wNext").onclick = () => wstep(1);
+$("#wall").addEventListener("keydown", e => { if (e.key === "ArrowRight") wstep(1); if (e.key === "ArrowLeft") wstep(-1); });
+$("#wall").addEventListener("click", e => { const b = e.target.closest("button[data-g]"); if (!b) return; lastB = b; const g = GAL[+b.dataset.g]; lbB.innerHTML = (g.v ? `<video src="media/${g.v}.mp4" controls autoplay muted loop playsinline></video>` : `<img src="media/${g.i}.jpg" alt="${esc(g.c)}">`) + `<p>${esc(g.c)}</p>`; lb.showModal(); });
+$("#lbX").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("close", () => { lbB.innerHTML = ""; if (lastB) lastB.focus({ preventScroll: true }); });
+
+/* Agenda y reserva */
+const sessEl = $("#sess"), form = $("#book"), st = $("#st");
+let list = CONFIG.sessions.slice(), chosen = null;
+if (!list.length && CONFIG.preview) list = [{ id: "demo", fecha: "EJEMPLO · no publicar", horario: "Horario pendiente", sede: CONFIG.sede, cupos: 6, demo: true }];
+if (!list.length) {
+  sessEl.innerHTML = `<div class="empty"><h3>Próximas fechas muy pronto ♡</h3><p>Escríbeme y te aviso primero cuando abra la próxima fecha.</p><a class="btn m" target="_blank" rel="noopener" href="${wa("Hola Liz, quiero que me avisen de la próxima fecha del Curso Intensivo de Parto.")}">Avisarme por WhatsApp</a></div>`;
+} else {
+  sessEl.innerHTML = list.map((s, k) => { const full = s.cupos === 0; return `<div class="sc${full ? " full" : ""}" data-k="${k}"><span class="tape" style="background:${k % 2 ? "var(--chicle)" : "var(--oro)"}"></span><span class="d">${esc(s.fecha)}</span><span class="meta">${esc(s.horario)} · ${esc(s.sede)}</span><span class="left">${full ? "Sesión llena" : s.cupos == null ? "Cupos limitados" : esc(s.cupos) + (s.cupos == 1 ? " cupo disponible ♡" : " cupos disponibles ♡")}</span>${full ? `<a class="btn" target="_blank" rel="noopener" href="${wa("Hola Liz, la fecha " + s.fecha + " está llena. ¿Me avisan si se abre un cupo?")}">Lista de espera</a>` : `<button class="btn m boom" type="button">Reservar esta fecha</button>`}${s.demo ? `<span class="pend">Tarjeta de ejemplo, solo en vista previa. Añade tus fechas en CONFIG.sessions.</span>` : ""}</div>`; }).join("");
+}
+const modo = () => (form.querySelector('input[name="fM"]:checked') || {}).value || "grupal";
+const drawSum = () => {
+  const m = modo(), tot = m === "grupal" ? CONFIG.grupal : CONFIG.privada, extra = m === "hogar" ? CONFIG.travelFee : 0;
+  const lab = { grupal: "Grupal", privada: "Privada en Gurabo", hogar: "Privada en tu hogar" }[m];
+  $("#sum").innerHTML = `<div><span>Modalidad</span><b>${lab}</b></div><div><span>Fecha</span><b>${m === "grupal" ? esc(chosen.fecha) : "La coordinamos por WhatsApp"}</b></div>${m === "grupal" ? `<div><span>Horario</span><b>${esc(chosen.horario)}</b></div>` : ""}<div><span>Lugar</span><b>${m === "hogar" ? "Tu hogar" : esc(chosen.sede)}</b></div><div><span>Incluye</span><b>${m === "grupal" ? "Tú + 1 acompañante" : "Tú + hasta 3 acompañantes"}</b></div><div><span>Pagas hoy</span><b>$${CONFIG.deposit}</b></div><div><span>Día de la clase</span><b>$${tot - CONFIG.deposit + extra}</b></div><div><span>Total</span><b>$${tot + extra}</b></div>`;
+};
+sessEl.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const card = b.closest(".sc"); chosen = list[+card.dataset.k];
+  $$(".sc").forEach(c => c.classList.toggle("sel", c === card));
+  form.classList.add("on"); st.className = "status"; drawSum();
+  setTimeout(() => { form.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" }); $("#fN").focus({ preventScroll: true }); }, 300);
+});
+form.addEventListener("change", e => { if (e.target.name === "fM") drawSum(); });
+const show = (c, h) => { st.className = "status on " + c; st.innerHTML = h; };
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const n = $("#fN").value.trim(), em = $("#fE").value.trim(), c = $("#fC").value.trim(), a = $("#fA").value.trim(), m = modo();
+  if (!n || !/^\S+@\S+\.\S+$/.test(em) || c.replace(/\D/g, "").length < 10) { show("err", "Revisa tu nombre, email y celular (10 dígitos) para continuar."); return; }
+  const msg = `Hola Liz, quiero separar mi espacio en el Curso Intensivo de Parto.\nModalidad: ${m === "grupal" ? "Grupal ($197)" : m === "privada" ? "Privada en Gurabo ($279)" : "Privada en mi hogar ($279 + $50 viaje)"}\n${m === "grupal" ? "Fecha: " + chosen.fecha + " (" + chosen.horario + ")" : "Fecha: la coordinamos (vi la del " + chosen.fecha + ")"}\nNombre: ${n}\nEmail: ${em}\nCelular: ${c}\nAcompañante: ${a || "—"}`;
+  if (CONFIG.checkoutUrl && !chosen.demo) {
+    const u = CONFIG.checkoutUrl + (CONFIG.checkoutUrl.includes("?") ? "&" : "?") + "session=" + encodeURIComponent(chosen.id) + "&email=" + encodeURIComponent(em);
+    show("warn", `<b>Pago pendiente.</b> Abre el pago seguro para completar el depósito de $${CONFIG.deposit}. Tu cupo se confirma cuando recibamos el pago.<br><br><a class="btn m" href="${esc(u)}" target="_blank" rel="noopener">Ir al pago de $${CONFIG.deposit}</a>`);
+  } else {
+    show("warn", `<b>El pago en línea todavía no está activado.</b> Envíame tu reserva por WhatsApp y te mando el enlace para el depósito de $${CONFIG.deposit}. Tu cupo queda confirmado al recibir el pago.<br><br><a class="btn m" href="${esc(wa(msg))}" target="_blank" rel="noopener">Enviar mi reserva por WhatsApp</a>${CONFIG.preview ? `<span class="pend" style="margin-top:10px">Falta: enlace de pago (CONFIG.checkoutUrl).</span>` : ""}`);
+  }
+});
+
+/* Preguntas */
+const FAQ = [
+  ["¿Mi acompañante está incluido?", "¡Sí! En la clase grupal se incluye 1 acompañante y en la privada, hasta 3: pareja, mamá, hermana, amiga o quien vaya a estar contigo en el parto. Y hay práctica especial para tu acompañante."],
+  ["¿Cuánto dura?", "La clase presencial es de 9:00 a.m. a 1:00 p.m., con teoría y práctica. Además, antes de la clase te envío de regalo la clase grabada de 2 horas sobre contracciones, para que la veas antes de llegar."],
+  ["¿Cuánto cuesta y cómo pago?", "Grupal: $197 ($50 para separar y $147 el día de la clase). Privada: $279 ($50 para separar y $229 el día de la clase). Si la privada es en tu hogar, se añaden $50 de viaje. La grupal incluye 1 acompañante y la privada, hasta 3."],
+  ["¿Dónde es?", "En Gurabo, Puerto Rico. Te envío la dirección exacta al confirmar tu reserva. Si prefieres la clase privada en tu hogar, el costo de viaje es de $50.", "Confirma si la dirección se publica o se envía al reservar."],
+  ["¿Qué tengo que llevar?", "Trae 2 almohadas, una bufanda, pantalón suelto tipo pijama (no leggings) y tu bola de parto. La merienda y el agua las pongo yo."],
+  ["¿Y si necesito cambiar de fecha?", "No pasa nada. El depósito de $50 se usa para reservar la fecha, y el balance no se paga hasta el día de la clase. Si necesitas cambiar, separas tu nueva fecha con $50."]
+];
+$("#faqs").innerHTML = FAQ.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p>${f[2] ? `<div class="p2">${esc(f[2])}</div>` : ""}</details>`).join("");
+
+/* Ornamentos dorados y etiquetas de sección */
+const EB = { inicio: "Curso intensivo · Gurabo, PR", album: "La experiencia", termo: "Interactivo", quiz: "Para tu acompañante", temario: "El temario", liz: "Tu educadora", galeria: "El álbum", incluye: "Tu inscripción", fechas: "Reservas", faq: "Dudas", final: "Placenta Vida" };
+Object.entries(EB).forEach(([id, t]) => {
+  const h = document.querySelector("#" + id + " h1, #" + id + " h2"); if (!h) return;
+  h.insertAdjacentHTML("beforebegin", `<span class="eyebrow">${esc(t)}</span><span class="orn" aria-hidden="true"><svg><use href="#dia"/></svg></span>`);
+});
+
+/* Corazones bonitos en lugar del símbolo ♡ */
+const swap = root => {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.includes("♡") && !n.parentNode.closest("script,style,svg") ? 1 : 2 });
+  const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n => { const sp = document.createElement("span"); sp.innerHTML = esc(n.nodeValue).replace(/\s*♡/g, HX); n.replaceWith(...sp.childNodes); });
+};
+swap(document.body);
+new MutationObserver(ms => ms.forEach(m => { if (m.type === "characterData") { if (m.target.nodeValue.includes("♡") && m.target.parentNode) swap(m.target.parentNode); } else m.addedNodes.forEach(n => { if (n.nodeType === 1) swap(n); else if (n.nodeType === 3 && n.nodeValue.includes("♡") && n.parentNode) swap(n.parentNode); }); })).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+/* Barra fija móvil */
+const fb = $("#fixbar"); let past = false, atD = false;
+const fbs = () => fb.classList.toggle("on", past && !atD);
+new IntersectionObserver(([e]) => { past = !e.isIntersecting; fbs(); }).observe($("#inicio"));
+new IntersectionObserver(([e]) => { atD = e.isIntersecting; fbs(); }).observe($("#fechas"));
+}
+</script>
+</body>
+</html>
