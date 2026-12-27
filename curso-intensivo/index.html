@@ -311,7 +311,7 @@ dialog .x{position:absolute;top:-14px;right:-10px;width:46px;height:46px;border-
   <div class="mods2">
     <div class="mc rv"><span class="tape"></span>
       <div class="hand" style="font-size:26px">Grupal</div><div class="pr">$197</div>
-      <ul><li>Con otras familias, en Gurabo</li><li>Tú + 1 acompañante</li><li>Domingo 10 de enero, 9:00 a.m. a 1:00 p.m.</li><li>Separas con $50 y el resto, el día de la clase</li></ul>
+      <ul><li>Grupo pequeño: solo 6 parejas, en Gurabo</li><li>Tú + 1 acompañante</li><li>Domingo 10 de enero, 9:00 a.m. a 1:00 p.m.</li><li>Separas con $50 y el resto, el día de la clase</li></ul>
       <a class="btn m boom" href="#fechas" style="width:100%">Separar mi espacio</a>
     </div>
     <div class="mc rv" style="background:var(--chicle)"><span class="tape" style="background:var(--oro)"></span>
@@ -347,7 +347,7 @@ input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{border-colo
 <section class="band rosa" id="fechas" data-dd="7">
 <div class="wrap">
   <h2 class="rv">Próxima clase grupal: <span class="hand">10 de enero</span></h2>
-  <p>Separa tu espacio con $50. ¿Prefieres la privada? Envía tus $50 y coordinamos una fecha especial para ti: <a href="#" class="wa2" style="color:var(--mag);font-weight:800">escríbeme por WhatsApp</a>.</p>
+  <p><b>Solo 6 parejas.</b> Separa tu espacio con $50. ¿Prefieres la privada? Envía tus $50 y coordinamos una fecha especial para ti: <a href="#" class="wa2" style="color:var(--mag);font-weight:800">escríbeme por WhatsApp</a>.</p>
   <div class="sess" id="sess"></div>
   <form class="book" id="book" novalidate>
     <span class="tape"></span>
@@ -394,7 +394,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;heigh
 <section class="band fin" id="final" data-dd="10">
 <div class="wrap">
   <h2 class="rv">Tu parto va a suceder… <span class="hand">la diferencia es cómo decides vivirlo.</span></h2>
-  <p style="margin:0 auto 26px">Ellas lo lograron, y tú también puedes. La próxima clase es el domingo 10 de enero. Separa tu espacio con $50, trae a tu acompañante de parto y ven a practicar.</p>
+  <p style="margin:0 auto 26px">Ellas lo lograron, y tú también puedes. La próxima clase es el domingo 10 de enero, solo para 6 parejas. Separa tu espacio con $50, trae a tu acompañante de parto y ven a practicar.</p>
   <div class="ctas"><a class="btn m boom" href="#fechas">Separar mi espacio</a><a class="btn wa" href="#">Preguntar por WhatsApp</a></div>
   
 </div>
@@ -575,7 +575,8 @@ const CONFIG = {
   checkoutUrl: "",             // enlace de pago del depósito; vacío = reserva por WhatsApp
   sede: "Placenta Vida, Gurabo",
   sessions: [   // cupos: null = "Cupos limitados"; 0 = "Sesión llena"
-    { id:"ene-10", fecha:"Domingo 10 de enero de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Placenta Vida, Gurabo", cupos:null },
+    { id:"ene-10", fecha:"Domingo 10 de enero de 2027", horario:"9:00 a.m. – 1:00 p.m.", sede:"Placenta Vida, Gurabo", cupos:6, nota:"Solo 6 parejas ♡" },
+    // cupos: 0 = "Sesión llena" + lista de espera. nota = texto que sale en la tarjeta.
     // Solo se publica la próxima fecha (pedido de Liz, 27 dic 2026). Al pasar esta, añade aquí la siguiente.
   ]
 };
@@ -812,7 +813,7 @@ if (!list.length && CONFIG.preview) list = [{ id: "demo", fecha: "EJEMPLO · no 
 if (!list.length) {
   sessEl.innerHTML = `<div class="empty"><h3>Próximas fechas muy pronto ♡</h3><p>Escríbeme y te aviso primero cuando abra la próxima fecha.</p><a class="btn m" target="_blank" rel="noopener" href="${wa("Hola Liz, quiero que me avisen de la próxima fecha del Curso Intensivo de Parto.")}">Avisarme por WhatsApp</a></div>`;
 } else {
-  sessEl.innerHTML = list.map((s, k) => { const full = s.cupos === 0; return `<div class="sc${full ? " full" : ""}" data-k="${k}"><span class="tape" style="background:${k % 2 ? "var(--chicle)" : "var(--oro)"}"></span><span class="d">${esc(s.fecha)}</span><span class="meta">${esc(s.horario)} · ${esc(s.sede)}</span><span class="left">${full ? "Sesión llena" : s.cupos == null ? "Cupos limitados" : esc(s.cupos) + (s.cupos == 1 ? " cupo disponible ♡" : " cupos disponibles ♡")}</span>${full ? `<a class="btn" target="_blank" rel="noopener" href="${wa("Hola Liz, la fecha " + s.fecha + " está llena. ¿Me avisan si se abre un cupo?")}">Lista de espera</a>` : `<button class="btn m boom" type="button">Separar mi espacio</button>`}${s.demo ? `<span class="pend">Tarjeta de ejemplo, solo en vista previa. Añade tus fechas en CONFIG.sessions.</span>` : ""}</div>`; }).join("");
+  sessEl.innerHTML = list.map((s, k) => { const full = s.cupos === 0; return `<div class="sc${full ? " full" : ""}" data-k="${k}"><span class="tape" style="background:${k % 2 ? "var(--chicle)" : "var(--oro)"}"></span><span class="d">${esc(s.fecha)}</span><span class="meta">${esc(s.horario)} · ${esc(s.sede)}</span><span class="left">${full ? "Sesión llena" : s.nota ? esc(s.nota) : s.cupos == null ? "Cupos limitados" : esc(s.cupos) + (s.cupos == 1 ? " cupo disponible ♡" : " cupos disponibles ♡")}</span>${full ? `<a class="btn" target="_blank" rel="noopener" href="${wa("Hola Liz, la fecha " + s.fecha + " está llena. ¿Me avisan si se abre un cupo?")}">Lista de espera</a>` : `<button class="btn m boom" type="button">Separar mi espacio</button>`}${s.demo ? `<span class="pend">Tarjeta de ejemplo, solo en vista previa. Añade tus fechas en CONFIG.sessions.</span>` : ""}</div>`; }).join("");
 }
 const modo = () => (form.querySelector('input[name="fM"]:checked') || {}).value || "grupal";
 const drawSum = () => {
